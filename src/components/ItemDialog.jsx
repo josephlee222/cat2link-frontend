@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle } from '@mui/material';
+import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar } from '@mui/material';
 import { useNavigate, Link } from 'react-router-dom';
-import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded } from '@mui/icons-material';
+import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded } from '@mui/icons-material';
 import UserInfoPopover from './UserInfoPopover';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
@@ -84,37 +84,62 @@ export default function ItemDialog(props) {
     const handleGetProject = async (id) => {
         editMode && setEditMode(false)
         setLoading(true)
-        handleGetAttachments(id)
+        // handleGetAttachments(id)
         setError(false)
         http.get("/projects/" + id).then((res) => {
             if (res.status === 200) {
                 var result = res.data
                 console.log(result)
                 setProject(result)
+                setAttachments(result.media || [])
                 editFormik.setValues({
                     name: result.name,
                     description: result.description,
                     categoryId: result.category.id,
                 })
                 setLoading(false)
+                setAttachmentLoading(false)
+                setAttachmentError(false)
             }
         }).catch((err) => {
-                enqueueSnackbar("Failed to load project! " + err.response.data.message, { variant: "error" });
-                setLoading(false)
-            }
+            enqueueSnackbar("Failed to load project! " + err.response.data.message, { variant: "error" });
+            setError(true)
+            setLoading(false)
+        }
         )
     }
 
-    const handleGetAttachments = async (id) => {
-        setAttachmentLoading(true)
-        try {
-            const response = await http.get("/items/" + id + "/attachments")
-            setAttachments(response.data)
-            setAttachmentLoading(false)
-        } catch (err) {
-            console.log(err)
+    const handleGetAttachments = async (id, seamless = false) => {
+        !seamless && setAttachmentLoading(true)
+        http.get("/projects/" + id).then((res) => {
+            if (res.status === 200) {
+                var result = res.data
+                console.log(result)
+                setAttachments(result.media || [])
+                editFormik.setValues({
+                    name: result.name,
+                    description: result.description,
+                    categoryId: result.category.id,
+                })
+                setAttachmentLoading(false)
+                setAttachmentError(false)
+            }
+        }).catch((err) => {
+            enqueueSnackbar("Failed to load project attachments! " + err.response.data.message, { variant: "error" });
             setAttachmentError(true)
             setAttachmentLoading(false)
+        }
+        )
+    }
+
+    const handleThumbnailChange = async (attachmentId) => {
+        try {
+            await http.post("/admin/projects/" + props.itemId + "/thumbnail/" + attachmentId)
+            enqueueSnackbar("Thumbnail updated", { variant: "success" })
+            handleGetAttachments(props.itemId, true)
+        } catch (err) {
+            console.log(err)
+            enqueueSnackbar("Failed to update thumbnail", { variant: "error" })
         }
     }
 
@@ -133,9 +158,9 @@ export default function ItemDialog(props) {
                 setLoading(false)
             }
         }).catch((err) => {
-                enqueueSnackbar("Failed to load categories! " + err.response.data.message, { variant: "error" });
-                setLoading(false)
-            }
+            enqueueSnackbar("Failed to load categories! " + err.response.data.message, { variant: "error" });
+            setLoading(false)
+        }
         )
     }
 
@@ -173,8 +198,8 @@ export default function ItemDialog(props) {
     useEffect(() => {
         if (props.open && props.itemId) {
             handleGetProject(props.itemId)
-            setFilepondToken(localStorage.getItem("token"))
-            setFilepondUrl(api_url + "/admin/items/" + props.itemId + "/attachments")
+            setFilepondToken("Bearer " + localStorage.getItem("token"))
+            setFilepondUrl(import.meta.env.VITE_API_URL + "/admin/projects/" + props.itemId + "/media")
         }
     }, [props.open])
 
@@ -190,7 +215,7 @@ export default function ItemDialog(props) {
                 fullScreen={useMediaQuery(theme.breakpoints.down('md'))}
                 open={props.open}
                 onClose={props.onClose}
-                maxWidth="md"
+                maxWidth="lg"
                 fullWidth
             >
                 <AppBar sx={{ position: 'relative' }}>
@@ -323,48 +348,74 @@ export default function ItemDialog(props) {
                                                 <Typography variant="body1" color="grey">Loading gallery...</Typography>
                                             </Stack>
                                         )}
-                                        <Grid2 container spacing={1} mb={"1rem"}>
-                                            {(attachments && !attachmentLoading) && attachments.map(attachment => (
-                                                <Grid2 size={{ xs: 12, md: 6 }}>
-                                                    <Card variant='outlined'>
-                                                        <CardMedia
-                                                            component="img"
-                                                            height="150"
-                                                            src={bucket_url + "/items/" + props.itemId + "/" + attachment.replace(" ", "+")}
-                                                            sx={{ backgroundColor: "lightgrey", objectFit: "contain" }}
+                                        {props.guestMode && (
+                                            <ImageList cols={3} gap={8}>
+                                                {(attachments && !attachmentLoading) && attachments.map(attachment => (
+                                                    <ImageListItem key={attachment.id}>
+                                                        <img
+                                                            src={api_url + "/projects/media/" + attachment.url}
+                                                            alt={attachment.alt_text}
+                                                            onError={(e) => { e.target.src = "/unknown.png"; e.target.style.objectFit = "cover"; }}
+                                                            style={{ objectFit: "contain", backgroundColor: "lightgrey" }}
                                                         />
-                                                        <CardContent>
-                                                            <Box sx={{ display: "flex", alignItems: "center" }}>
-                                                                <InsertDriveFileRounded sx={{ color: "grey", mr: "0.5rem" }} />
-                                                                <Box overflow={"hidden"}>
-                                                                    <Typography variant="body1" fontWeight={700} sx={{ textOverflow: "ellipsis", width: "100%" }} noWrap>
-                                                                        {attachment}
-                                                                    </Typography>
-                                                                    <Typography variant="body2">.{attachment.split(".").at(-1)} format</Typography>
+                                                        <ImageListItemBar title={attachment.alt_text} position="top" sx={{
+                                                            background:
+                                                                'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, ' +
+                                                                'rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)',
+                                                        }} />
+                                                    </ImageListItem>
+                                                ))}
+                                            </ImageList>
+                                        )}
+                                        {!props.guestMode && (
+                                            <Grid2 container spacing={1} mb={"1rem"}>
+                                                {(attachments && !attachmentLoading) && attachments.map(attachment => (
+                                                    <Grid2 size={{ xs: 12, md: 6 }}>
+                                                        <Card variant='outlined'>
+                                                            <CardMedia
+                                                                component="img"
+                                                                height="150"
+                                                                src={api_url + "/projects/media/" + attachment.url}
+                                                                onError={(e) => { e.target.src = "/unknown.png"; e.target.style.objectFit = "cover"; }}
+                                                                sx={{ backgroundColor: "lightgrey", objectFit: "contain" }}
+                                                            />
+                                                            <CardContent>
+                                                                <Box sx={{ display: "flex", alignItems: "center" }}>
+                                                                    <InsertDriveFileRounded sx={{ color: "grey", mr: "0.5rem" }} />
+                                                                    <Box overflow={"hidden"}>
+                                                                        <Typography variant="body1" fontWeight={700} sx={{ textOverflow: "ellipsis", width: "100%" }} noWrap>
+                                                                            {attachment.alt_text}
+                                                                        </Typography>
+                                                                        <Typography variant="body2">.{attachment.url.split(".").at(-1)} format</Typography>
+                                                                    </Box>
                                                                 </Box>
-                                                            </Box>
-                                                            <Stack direction={"row"} spacing={1} mt={"1rem"}>
-                                                                <IconButton color={theme.palette.primary.main} size='small' LinkComponent={Link} to={api_url + "/items/" + props.itemId + "/attachments/" + attachment} target="_blank">
-                                                                    <DownloadRounded />
-                                                                </IconButton>
-                                                                {!props.guestMode && (
-                                                                    <IconButton color={theme.palette.primary.main} size='small' onClick={() => handleDeleteAttachmentOpen(attachment)}>
-                                                                        <DeleteRounded />
+                                                                <Stack direction={"row"} spacing={1} mt={"1rem"}>
+                                                                    <IconButton color={theme.palette.primary.main} size='small' onClick={() => handleThumbnailChange(attachment.id)}>
+                                                                        {attachment.is_thumbnail && <StarRounded />}
+                                                                        {!attachment.is_thumbnail && <StarBorderRounded />}
                                                                     </IconButton>
-                                                                )}
-                                                            </Stack>
-                                                        </CardContent>
-                                                    </Card>
-                                                </Grid2>
-                                            )
-                                            )}
-                                        </Grid2>
+                                                                    <IconButton color={theme.palette.primary.main} size='small' LinkComponent={Link} to={api_url + "/projects/media/" + attachment.url} target="_blank">
+                                                                        <DownloadRounded />
+                                                                    </IconButton>
+                                                                    {!props.guestMode && (
+                                                                        <IconButton color={theme.palette.primary.main} size='small' onClick={() => handleDeleteAttachmentOpen(attachment)}>
+                                                                            <DeleteRounded />
+                                                                        </IconButton>
+                                                                    )}
+                                                                </Stack>
+                                                            </CardContent>
+                                                        </Card>
+                                                    </Grid2>
+                                                )
+                                                )}
+                                            </Grid2>
+                                        )}
                                         {!props.guestMode && (
                                             <FilePond
                                                 ref={filepondRef}
                                                 files={newItemFiles}
                                                 allowMultiple={true}
-                                                maxFiles={3}
+                                                maxFiles={20}
                                                 onupdatefiles={(fileItems) => {
                                                     setNewItemFiles(fileItems.map((fileItem) => fileItem.file));
                                                 }}

@@ -49,7 +49,7 @@ function ViewProjects() {
 
     const columns = [
         { field: 'name', headerName: 'Project Name', width: 200 },
-        { field: 'description', headerName: 'Short Description', minWidth: 150, flex: 1 },
+        { field: 'short_description', headerName: 'Short Description', minWidth: 150, flex: 1 },
         { field: 'category_name', headerName: 'Category', minWidth: 150 },
         {
             field: 'actions', headerName: "Actions", type: 'actions', width: 80, getActions: (params) => [
@@ -93,7 +93,7 @@ function ViewProjects() {
             setCreateLoading(true)
             try {
                 const res = await http.post("/admin/projects/", values)
-                const data = res.data
+                const data = res.data.project
                 // upload images using filepond via API env (/admin/projects/{id}/media)
                 setFilepondUrl(import.meta.env.VITE_API_URL + "/admin/projects/" + data.id + "/media")
                 filepondRef.current.processFiles().then(() => {
@@ -197,12 +197,6 @@ function ViewProjects() {
         )
     }
 
-    const customToolbar = () => {
-        return (
-            <GridToolbarExport />
-        );
-    }
-
     useEffect(() => {
         handleGetItems()
         setActivePage(0)
@@ -234,7 +228,6 @@ function ViewProjects() {
                     pageSize={10}
                     loading={loading}
                     autoHeight
-                    slots={{ toolbar: customToolbar }}
                     sx={{ mt: "1rem" }}
                 />
             </Box>

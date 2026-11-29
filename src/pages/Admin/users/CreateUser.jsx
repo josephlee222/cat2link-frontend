@@ -24,7 +24,7 @@ function CreateUser() {
     const formik = useFormik({
         initialValues: {
             username: "",
-            group: "normal",
+            group: "user",
             email: "",
             name: "",
         },
@@ -110,7 +110,7 @@ function CreateUser() {
                                         error={formik.touched.group && Boolean(formik.errors.group)}
                                         helperText={formik.touched.group && formik.errors.group}
                                     >
-                                        <MenuItem value="normal">Non-Staff</MenuItem>
+                                        <MenuItem value="user">Regular User</MenuItem>
                                         {/* <MenuItem value="farmer">Farmer</MenuItem>
                                         <MenuItem value="farmManager">Farm Manager</MenuItem> */}
                                         <MenuItem value="admin">Admin</MenuItem>
@@ -143,7 +143,7 @@ function CreateUser() {
                                     />
                                 </Grid>
                             </Grid>
-                            <Alert severity="info" sx={{ my: "1rem" }}>When the user is created, an e-mail with an temporary password will be sent to the user. </Alert>
+                            <Alert severity="info" sx={{ my: "1rem" }}>When the user is created, an e-mail with a temporary password will be sent to the user. </Alert>
                             <LoadingButton
                                 variant="contained"
                                 color="primary"
