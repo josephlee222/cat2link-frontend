@@ -29,22 +29,6 @@ function App() {
     const [token, setToken] = useState(null);
     const { enqueueSnackbar } = useSnackbar();
 
-    useEffect(() => {
-        // Check if token cookie exists and refresh it if necessary
-
-        http.get("/auth/refresh").then((res) => {
-            const data = res.data;
-            setToken(data.access_token);
-            setUser(data.user);
-            localStorage.setItem("token", data.access_token);
-            setUserLoading(false);
-        }).catch((e) => {
-            console.log(e);
-            console.log("Failed to refresh token");
-            setUserLoading(false);
-        });
-    }, [])
-
     return (
         <AuthProvider>
             <AppContext.Provider value={{

@@ -35,44 +35,32 @@ function ViewUsers() {
     titleHelper("View Users")
 
     const columns = [
+        { field: 'id', headerName: 'User ID', width: 100 },
         { field: 'username', headerName: 'Username', width: 200 },
         { field: 'name', headerName: 'Name', width: 200 },
         { field: 'email', headerName: 'E-mail Address', flex: 1, minWidth: 250 },
-        {
-            field: 'phone_number', headerName: 'Phone Number', minWidth: 200, renderCell: (params) => {
-                return params.value ? params.value : "Not Provided"
-            }
-        },
-        { field: 'enabled', headerName: 'Enabled', type: 'boolean', minWidth: 100 },
+        { field: 'role', headerName: 'Role', width: 150 },
         {
             field: 'actions', type: 'actions', width: 120, getActions: (params) => [
                 <GridActionsCellItem
                     icon={<EditIcon />}
                     label="Edit User"
                     onClick={() => {
-                        navigate("/staff/users/edit/" + params.row.username)
+                        navigate("/staff/users/edit/" + params.row.id)
                     }}
-                    showInMenu
                 />,
                 <GridActionsCellItem
                     icon={<DeleteIcon />}
-                    label="Disable User"
+                    label="Delete User"
                     onClick={() => {
                         setDeactivateUser(params.row)
                         handleDeactivateUserDialogOpen()
                     }}
-                    showInMenu
                 />,
                 <GridActionsCellItem
                     icon={<EmailIcon />}
                     label="Send E-mail"
                     href={"mailto:" + params.row.email}
-                />,
-                <GridActionsCellItem
-                    icon={<PhoneIcon />}
-                    label="Call"
-                    href={"tel:" + params.row.phone_number}
-                    disabled={!params.row.phone_number}
                 />
             ]
         },
@@ -88,19 +76,24 @@ function ViewUsers() {
 
     const handleDeactivateUser = () => {
         setDeactivateLoading(true)
-        http.delete("/Admin/User/" + deactivateUser.id).then((res) => {
+        http.delete("/admin/users/" + deactivateUser.id).then((res) => {
             if (res.status === 200) {
                 setDeactivateLoading(false)
                 setDeactivateUserDialog(false)
+                enqueueSnackbar("User deleted successfully", { variant: "success" });
                 handleGetUsers()
             }
+        }).catch((err) => {
+            console.log(err)
+            enqueueSnackbar("Failed to delete user", { variant: "error" })
+            setDeactivateLoading(false)
         })
     }
 
     const handleGetUsers = async () => {
         try {
-            const res = await http.get("/admin/users")
-            setUsers(res.data)
+            const res = await http.get("/admin/users/")
+            setUsers(res.data.users)
             setLoading(false)
         } catch (err) {
             console.log(err)
@@ -132,7 +125,6 @@ function ViewUsers() {
                             pageSize={10}
                             loading={loading}
                             autoHeight
-                            getRowId={(row) => row.username}
                             slots={{ toolbar: customToolbar }}
                             sx={{ mt: "1rem" }}
                         />
@@ -141,10 +133,10 @@ function ViewUsers() {
 
             </Box>
             <Dialog open={deactivateUserDialog} onClose={handleDeactivateUserDialogClose}>
-                <DialogTitle>Deactivate User</DialogTitle>
+                <DialogTitle>Delete User</DialogTitle>
                 <DialogContent sx={{ paddingTop: 0 }}>
                     <DialogContentText>
-                        Are you sure you want to deactivate this user?
+                        Are you sure you want to delete this user?
                         <br />
                         User Details:
                         <ul>
@@ -156,7 +148,7 @@ function ViewUsers() {
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleDeactivateUserDialogClose} startIcon={<CloseIcon />}>Cancel</Button>
-                    <LoadingButton type="submit" loadingPosition="start" loading={deactivateLoading} variant="text" color="error" startIcon={<DeleteIcon />} onClick={handleDeactivateUser}>Deactivate</LoadingButton>
+                    <LoadingButton type="submit" loadingPosition="start" loading={deactivateLoading} variant="text" color="error" startIcon={<DeleteIcon />} onClick={handleDeactivateUser}>Delete</LoadingButton>
                 </DialogActions>
             </Dialog>
         </>

@@ -105,9 +105,9 @@ export default function Navbar() {
                         </ListItemButton>
                     </ListItem>
                     <Divider sx={{ my: 1 }} />
-                    <ListItem key={"Farms"} disablePadding>
+                    <ListItem key={"Projects"} disablePadding>
                         <ListItemButton LinkComponent={Link} to="/staff/projects" onClick={() => setIsAdminDrawerOpen(false)}>
-                            <ListItemIcon><ForestRounded /></ListItemIcon>
+                            <ListItemIcon><WebRounded /></ListItemIcon>
                             <ListItemText primary={"Projects"} />
                         </ListItemButton>
                     </ListItem>
@@ -123,12 +123,12 @@ export default function Navbar() {
                             <ListItemText primary={"Users"} />
                         </ListItemButton>
                     </ListItem>
-                    <ListItem key={"Settings"} disablePadding>
+                    {/* <ListItem key={"Settings"} disablePadding>
                         <ListItemButton onClick={() => setIsAdminDrawerOpen(false)}>
                             <ListItemIcon><SettingsRounded /></ListItemIcon>
                             <ListItemText primary={"Settings"} />
                         </ListItemButton>
-                    </ListItem>
+                    </ListItem> */}
                     <Divider sx={{ my: 1 }} />
                     <ListItem key={"Home"} disablePadding sx={{ color: theme.palette.error.main }}>
                         <ListItemButton LinkComponent={Link} to="/" onClick={() => setIsAdminDrawerOpen(false)}>

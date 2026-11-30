@@ -35,24 +35,12 @@ export default function EditUser() {
     const handleGetUser = async () => {
         try {
             const res = await http.get("/admin/users/" + userId)
-            const data = res.data
+            const data = res.data.user
             setUser(data)
-            var group = "normal"
-
-            if (data.groups.includes("Admin")) {
-                group = "admin"
-            } else if (data.groups.includes("FarmManager")) {
-                group = "farmManager"
-            } else if (data.groups.includes("Farmer")) {
-                group = "farmer"
-            }
 
             formik.setValues({
-                email: data.email,
                 name: data.name,
-                phone_number: data.phone_number,
-                birthdate: moment(data.birthdate).format("YYYY-MM-DD"),
-                group: group
+                role: data.role
             })
             setLoading(false)
         } catch (err) {
@@ -63,22 +51,15 @@ export default function EditUser() {
 
     const formik = useFormik({
         initialValues: {
-            email: "",
             name: "",
-            group: "",
-            phone_number: "",
-            birthdate: ""
+            role: ""
         },
         validationSchema: Yup.object({
-            email: Yup.string().email("Invalid email address").required("Email is required"),
             name: Yup.string().required("Name is required"),
-            phone_number: Yup.string().optional().nullable().matches(/^(?:[+\d].*\d|\d)$/, "Phone number must start with + or 00 and contain only numbers and spaces"),
-            group: Yup.string().optional().nullable(),
-            birthdate: Yup.date().optional(),
+            role: Yup.string().optional().nullable()
         }),
         onSubmit: async (data) => {
             setUpdateLoading(true);
-            data.email = data.email.trim();
             data.name = data.name.trim();
 
             try {
@@ -143,47 +124,19 @@ export default function EditUser() {
                                         />
                                     </Grid>
                                     <Grid item xs={12} md={6}>
-                                        <TextField
-                                            fullWidth
-                                            id="phone_number"
-                                            name="phone_number"
-                                            label="Phone Number"
-                                            value={formik.values.phone_number}
-                                            onChange={formik.handleChange}
-                                            error={formik.touched.phone_number && Boolean(formik.errors.phone_number)}
-                                            helperText={formik.touched.phone_number && formik.errors.phone_number}
-                                        />
-                                    </Grid>
-                                    <Grid item xs={12} md={6}>
-                                        <TextField
-                                            fullWidth
-                                            id="birthdate"
-                                            name="birthdate"
-                                            label="Birthdate"
-                                            value={formik.values.birthdate}
-                                            onChange={formik.handleChange}
-                                            error={formik.touched.birthdate && Boolean(formik.errors.birthdate)}
-                                            helperText={formik.touched.birthdate && formik.errors.birthdate}
-                                            type="date"
-                                            InputLabelProps={{
-                                                shrink: true,
-                                            }}
-                                        />
-                                    </Grid>
-                                    <Grid item xs={12} md={6}>
                                         {/* Select for user group permissions */}
                                         <TextField
                                             select
                                             fullWidth
-                                            id="group"
-                                            name="group"
-                                            label="User Group"
-                                            value={formik.values.group}
+                                            id="role"
+                                            name="role"
+                                            label="Role"
+                                            value={formik.values.role}
                                             onChange={formik.handleChange}
-                                            error={formik.touched.group && Boolean(formik.errors.group)}
-                                            helperText={formik.touched.group && formik.errors.group}
+                                            error={formik.touched.role && Boolean(formik.errors.role)}
+                                            helperText={formik.touched.role && formik.errors.role}
                                         >
-                                            <MenuItem value="normal">Non-Staff</MenuItem>
+                                            <MenuItem value="user">Regular User</MenuItem>
                                             {/* <MenuItem value="farmer">Farmer</MenuItem>
                                             <MenuItem value="farmManager">Farm Manager</MenuItem> */}
                                             <MenuItem value="admin">Admin</MenuItem>

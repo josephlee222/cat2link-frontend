@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { AppContext } from '../../App'
 import { Card, CardContent, Grid, Typography, ButtonBase, Stack, Box } from '@mui/material'
 import { makeStyles } from '@mui/styles'
-import { AppsRounded, AddRounded, FlagRounded, PeopleRounded, CategoryRounded } from '@mui/icons-material'
+import { AppsRounded, AddRounded, FlagRounded, PeopleRounded, CategoryRounded, WebRounded } from '@mui/icons-material'
 import CardTitle from '../../components/CardTitle'
 import titleHelper from '../../functions/helpers';
 import { LayoutContext } from './AdminRoutes'
@@ -62,14 +62,14 @@ export default function AdminHome() {
                                     <ButtonBase className={classes.outerDiv} component={Link} to="/staff/projects" sx={{ width: "100%", justifyContent: 'start' }}>
                                         <CardContent sx={{ color: "primary.main" }}>
                                             <Stack direction={{ xs: "row", md: "column" }} alignItems={{ xs: "center", md: "initial" }} spacing={{ xs: "1rem", md: 1 }}>
-                                                <FlagRounded sx={{ width: { xs: "24px", sm: "36px" }, height: { xs: "24px", sm: "36px" } }} />
+                                                <WebRounded sx={{ width: { xs: "24px", sm: "36px" }, height: { xs: "24px", sm: "36px" } }} />
                                                 <Box>
                                                     <Typography variant="h6" fontWeight={700}>View Projects</Typography>
                                                     <Typography variant="body1" sx={{ display: { xs: "none", sm: "initial" } }}>Manage Projects</Typography>
                                                 </Box>
                                             </Stack>
                                         </CardContent>
-                                        <FlagRounded className={classes.divIcon} sx={iconStyles} />
+                                        <WebRounded className={classes.divIcon} sx={iconStyles} />
                                     </ButtonBase>
                                 </Card>
                             </Grid>

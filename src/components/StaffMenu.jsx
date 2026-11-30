@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Typography, Stack, Button, Menu, MenuItem, ListItemIcon, Divider, ListItemText } from '@mui/material';
 
 import { useNavigate } from 'react-router-dom';
-import { SettingsRounded, AddRounded, InfoRounded, GroupRounded, PersonAddRounded, FlagRounded, CategoryRounded, HomeRounded } from '@mui/icons-material';
+import { SettingsRounded, AddRounded, InfoRounded, GroupRounded, PersonAddRounded, WebRounded, CategoryRounded, HomeRounded } from '@mui/icons-material';
 
 export default function StaffMenu(props) {
     const navigate = useNavigate()
@@ -111,21 +111,19 @@ export default function StaffMenu(props) {
                         <HomeRounded />
                     </ListItemIcon>
                     <ListItemText primary="Admin Home" sx={{marginRight: "2rem"}} />
-                    <Typography variant="caption" color="text.secondary">Ctrl + Alt + O</Typography>
                 </MenuItem>
                 <Divider />
                 <MenuItem onClick={() => navigate("/staff/projects")}>
                     <ListItemIcon>
-                        <FlagRounded />
+                        <WebRounded />
                     </ListItemIcon>
-                    <ListItemText primary="Manage Projects" sx={{marginRight: "2rem"}}/>
-                    <Typography variant="caption" color="text.secondary">Ctrl + Alt + I</Typography>
+                    <ListItemText primary="Projects" sx={{marginRight: "2rem"}}/>
                 </MenuItem>
-                <MenuItem onClick={() => navigate("/staff/projects?new=true")}>
+                <MenuItem onClick={() => navigate("/staff/categories")}>
                     <ListItemIcon>
-                        <AddRounded />
+                        <CategoryRounded />
                     </ListItemIcon>
-                    <ListItemText primary="Add New Project" />
+                    <ListItemText primary="Categories" sx={{marginRight: "2rem"}}/>
                 </MenuItem>
             </Menu>
             <Menu
@@ -140,7 +138,6 @@ export default function StaffMenu(props) {
                         <GroupRounded />
                     </ListItemIcon>
                     <ListItemText primary="Manage Users" sx={{marginRight: "2rem"}} />
-                    <Typography variant="caption" color="text.secondary">Ctrl + Alt + U</Typography>
                 </MenuItem>
                 <MenuItem onClick={() => navigate("/staff/users/create")}>
                     <ListItemIcon>

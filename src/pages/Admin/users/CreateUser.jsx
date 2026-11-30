@@ -24,15 +24,17 @@ function CreateUser() {
     const formik = useFormik({
         initialValues: {
             username: "",
-            group: "user",
+            role: "user",
             email: "",
             name: "",
+            password: ""
         },
         validationSchema: Yup.object({
             email: Yup.string().email("Invalid email address").required("Email is required"),
             username: Yup.string().required("Username is required"),
-            group: Yup.string().required("User group is required"),
+            role: Yup.string().required("User role is required"),
             name: Yup.string().required("Name is required"),
+            password: Yup.string().required("Password is required"),
         }),
         onSubmit: async (data) => {
             setLoading(true);
@@ -41,9 +43,9 @@ function CreateUser() {
             data.username = data.username.trim();
 
             try {
-                await http.post("/admin/users", data)
+                await http.post("/admin/users/", data)
                 
-                enqueueSnackbar("User created successfully! Invitation E-mail has been sent to the user.", { variant: "success" });
+                enqueueSnackbar("User created successfully! New user can now log in.", { variant: "success" });
                 navigate("/staff/users")
                 setLoading(false);
             } catch (err) {
@@ -84,6 +86,19 @@ function CreateUser() {
                         <Box component="form" mt={3}>
 
                             <Grid container spacing={2}>
+                                <Grid item xs={12}>
+                                    <TextField
+                                        fullWidth
+                                        id="name"
+                                        name="name"
+                                        label="Name"
+                                        variant="outlined"
+                                        value={formik.values.name}
+                                        onChange={formik.handleChange}
+                                        error={formik.touched.name && Boolean(formik.errors.name)}
+                                        helperText={formik.touched.name && formik.errors.name}
+                                    />
+                                </Grid>
                                 <Grid item xs={12} sm={6}>
                                     <TextField
                                         fullWidth
@@ -98,23 +113,37 @@ function CreateUser() {
                                     />
                                 </Grid>
                                 <Grid item xs={12} md={6}>
-                                    {/* Select for user group permissions */}
+                                    {/* Select for user role permissions */}
                                     <TextField
                                         select
                                         fullWidth
-                                        id="group"
-                                        name="group"
+                                        id="role"
+                                        name="role"
                                         label="User Group"
-                                        value={formik.values.group}
+                                        value={formik.values.role}
                                         onChange={formik.handleChange}
-                                        error={formik.touched.group && Boolean(formik.errors.group)}
-                                        helperText={formik.touched.group && formik.errors.group}
+                                        error={formik.touched.role && Boolean(formik.errors.role)}
+                                        helperText={formik.touched.role && formik.errors.role}
                                     >
                                         <MenuItem value="user">Regular User</MenuItem>
                                         {/* <MenuItem value="farmer">Farmer</MenuItem>
                                         <MenuItem value="farmManager">Farm Manager</MenuItem> */}
                                         <MenuItem value="admin">Admin</MenuItem>
                                     </TextField>
+                                </Grid>
+                                <Grid item xs={12} sm={6}>
+                                    <TextField
+                                        fullWidth
+                                        id="password"
+                                        name="password"
+                                        label="Password"
+                                        type="password"
+                                        variant="outlined"
+                                        value={formik.values.password}
+                                        onChange={formik.handleChange}
+                                        error={formik.touched.password && Boolean(formik.errors.password)}
+                                        helperText={formik.touched.password && formik.errors.password}
+                                    />
                                 </Grid>
                                 <Grid item xs={12} sm={6}>
                                     <TextField
@@ -129,21 +158,9 @@ function CreateUser() {
                                         helperText={formik.touched.email && formik.errors.email}
                                     />
                                 </Grid>
-                                <Grid item xs={12} sm={6}>
-                                    <TextField
-                                        fullWidth
-                                        id="name"
-                                        name="name"
-                                        label="Name"
-                                        variant="outlined"
-                                        value={formik.values.name}
-                                        onChange={formik.handleChange}
-                                        error={formik.touched.name && Boolean(formik.errors.name)}
-                                        helperText={formik.touched.name && formik.errors.name}
-                                    />
-                                </Grid>
+                                
                             </Grid>
-                            <Alert severity="info" sx={{ my: "1rem" }}>When the user is created, an e-mail with a temporary password will be sent to the user. </Alert>
+                            <Alert severity="warning" sx={{ my: "1rem" }}>E-mail address and username must be unique and cannot be changed after creation.</Alert>
                             <LoadingButton
                                 variant="contained"
                                 color="primary"
