@@ -84,7 +84,6 @@ function ViewUsers() {
                 handleGetUsers()
             }
         }).catch((err) => {
-            console.log(err)
             enqueueSnackbar("Failed to delete user", { variant: "error" })
             setDeactivateLoading(false)
         })
@@ -96,7 +95,6 @@ function ViewUsers() {
             setUsers(res.data.users)
             setLoading(false)
         } catch (err) {
-            console.log(err)
             enqueueSnackbar("Failed to load users", { variant: "error" })
         }
     }

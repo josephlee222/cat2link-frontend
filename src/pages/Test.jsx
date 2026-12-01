@@ -13,20 +13,16 @@ function Test() {
 
   function test() {
     http.get("User/Test").then((res) => {
-      console.log(res.data);
     }
     ).catch((err) => {
-      console.log(err);
     })
   }
 
   const handleNormalTest = async () => {
     try {
       var res = await http.get("/test/normal")
-      console.log(res)
       enqueueSnackbar("Normal test successful", { variant: "success" })
     } catch (err) {
-      console.log(err)
       enqueueSnackbar("Normal test failed", { variant: "error" })
     }
     
@@ -35,10 +31,8 @@ function Test() {
   const handleAdminTest = async () => {
     try {
       var res = await http.get("/test/admin")
-      console.log(res)
       enqueueSnackbar("Admin test successful", { variant: "success" })
     } catch (err) {
-      console.log(err)
       enqueueSnackbar("Admin test failed", { variant: "error" })
     }
     
@@ -47,10 +41,8 @@ function Test() {
   const handleFarmerTest = async () => {
     try {
       var res = await http.get("/test/farmer")
-      console.log(res)
       enqueueSnackbar("Farmer test successful", { variant: "success" })
     } catch (err) {
-      console.log(err)
       enqueueSnackbar("Farmer test failed", { variant: "error" })
     }
     

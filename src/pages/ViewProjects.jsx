@@ -48,7 +48,6 @@ export default function ViewProjects() {
                 setSubscribeLoading(false)
                 setSubscribeStep(2)
             } catch (err) {
-                console.log(err)
                 enqueueSnackbar("Failed to subscribe to categories", { variant: "error" })
                 setSubscribeLoading(false)
             }
@@ -73,7 +72,6 @@ export default function ViewProjects() {
                 setSubscribeLoading(false)
                 setSubscribeStep(3)
             } catch (err) {
-                console.log(err)
                 enqueueSnackbar("Failed to verify subscription", { variant: "error" })
                 setSubscribeLoading(false)
             }
@@ -87,7 +85,6 @@ export default function ViewProjects() {
         http.get("/projects/").then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result.reverse())
                 setProjects(result)
                 setLoading(false)
             }
@@ -103,9 +100,7 @@ export default function ViewProjects() {
         setSelectedCategory(id)
         http.get("/categories/" + id).then((res) => {
             if (res.status === 200) {
-                console.log(res)
                 var result = res.data.projects
-                console.log(result.reverse())
                 setProjects(result)
                 setLoading(false)
             }
@@ -121,7 +116,6 @@ export default function ViewProjects() {
         http.get("/categories/").then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result.reverse())
                 setCategory(result)
                 setCategoryLoading(false)
             }
@@ -164,7 +158,6 @@ export default function ViewProjects() {
             setSubscribeLoading(false)
             setSubscribeStep(1)
         } catch (err) {
-            console.log(err)
             enqueueSnackbar("Failed to load subscriptions", { variant: "error" })
             setSubscribeLoading(false)  
         }
@@ -263,6 +256,7 @@ export default function ViewProjects() {
                                                     title="Background"
                                                     objectFit="contain"
                                                     component={"img"}
+                                                    onError={(e) => { e.target.src = "/unknown.png" }}
                                                 />
                                                 <CardContent>
                                                     <Typography gutterBottom variant="h6" fontWeight={700}>

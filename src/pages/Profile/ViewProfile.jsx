@@ -25,7 +25,6 @@ export default function ViewProfile() {
             enqueueSnackbar("Newsletter subscription status updated.", { variant: "success" })
         })
         .catch((err) => {
-            console.log(err);
             enqueueSnackbar("An error occurred while updating your newsletter subscription status.", { variant: "error" })
         })
         .finally(() => {

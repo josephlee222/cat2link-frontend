@@ -81,7 +81,6 @@ export default function Login() {
 
             http.post("/auth/login", data).then((res) => {
                 if (res.status === 200) {
-                    console.log(res);
                     handleLoginSuccess(res);
                 }
             }).catch((err) => {
@@ -181,7 +180,6 @@ export default function Login() {
         var credentials = await http.get("/User/Login/Passkey");
         credentials = credentials.data;
         var rawCredentials = credentials;
-        console.log("Credential Options Object", credentials);  // DEBUG
 
 
         // show options error to user
@@ -204,8 +202,6 @@ export default function Login() {
             await handlePasskeyLogin(newCredential, rawCredentials);
         } catch (e) {
             enqueueSnackbar("Could not sign in using the passkey", { variant: "error" });
-            //console.log(msg);
-            console.log(e);
         }
 
         setLoading(false);
@@ -239,7 +235,6 @@ export default function Login() {
                 enqueueSnackbar("Login failed! " + res.errorMessage, { variant: "error" });
             }
         }).catch((err) => {
-            console.log(err);
             enqueueSnackbar("Login failed! " + err.response.data.error, { variant: "error" });
         })
     }

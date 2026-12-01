@@ -49,7 +49,6 @@ function CreateUser() {
                 navigate("/staff/users")
                 setLoading(false);
             } catch (err) {
-                console.log(err)
                 var message = err.response?.data?.message || err.response?.data?.Message || err.message
                 enqueueSnackbar("Unable to create user! " + message, { variant: "error" });
                 setLoading(false);

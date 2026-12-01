@@ -97,7 +97,6 @@ function ViewProjects() {
                 // upload images using filepond via API env (/admin/projects/{id}/media)
                 setFilepondUrl(import.meta.env.VITE_API_URL + "/admin/projects/" + data.id + "/media")
                 filepondRef.current.processFiles().then(() => {
-                    console.log("Files processed")
                     enqueueSnackbar("Project created successfully", { variant: "success" })
                     setCreateLoading(false)
                     // clear form
@@ -106,14 +105,12 @@ function ViewProjects() {
                     handleNewClose()
                     handleGetItems()
                 }).catch((err) => {
-                    console.log(err)
                     enqueueSnackbar("Failed to upload images", { variant: "error" })
                     setCreateLoading(false)
                 })
 
 
             } catch (err) {
-                console.log(err)
                 enqueueSnackbar("Failed to create project", { variant: "error" })
                 setCreateLoading(false)
             }
@@ -160,7 +157,6 @@ function ViewProjects() {
             handleDeleteItemClose()
             handleGetItems()
         } catch (err) {
-            console.log(err)
             enqueueSnackbar("Failed to delete project", { variant: "error" })
             setDeleteLoading(false)
         }
@@ -170,7 +166,6 @@ function ViewProjects() {
         http.get("/categories/").then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result.reverse())
                 setCategory(result)
                 setLoading(false)
             }
@@ -186,7 +181,6 @@ function ViewProjects() {
         http.get("/admin/projects/").then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result.reverse())
                 setProjects(result)
                 setLoading(false)
             }

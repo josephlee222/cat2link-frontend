@@ -71,7 +71,6 @@ export default function ItemDialog(props) {
                         props.onUpdate()
                     }
                 } catch (err) {
-                    console.log(err)
                     enqueueSnackbar("Failed to update project", { variant: "error" })
                     setEditLoading(false)
                 }
@@ -89,7 +88,6 @@ export default function ItemDialog(props) {
         http.get("/projects/" + id).then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result)
                 setProject(result)
                 setAttachments(result.media || [])
                 editFormik.setValues({
@@ -114,7 +112,6 @@ export default function ItemDialog(props) {
         http.get("/projects/" + id).then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result)
                 setAttachments(result.media || [])
                 editFormik.setValues({
                     name: result.name,
@@ -138,7 +135,6 @@ export default function ItemDialog(props) {
             enqueueSnackbar("Thumbnail updated", { variant: "success" })
             handleGetAttachments(props.itemId, true)
         } catch (err) {
-            console.log(err)
             enqueueSnackbar("Failed to update thumbnail", { variant: "error" })
         }
     }
@@ -153,7 +149,6 @@ export default function ItemDialog(props) {
         http.get("/categories/").then((res) => {
             if (res.status === 200) {
                 var result = res.data
-                console.log(result.reverse())
                 setCategory(result)
                 setLoading(false)
             }
@@ -174,13 +169,12 @@ export default function ItemDialog(props) {
 
         // /admin/items/{id}/attachments/{filename}
         try {
-            await http.delete("/admin/items/" + props.itemId + "/attachments/" + deleteAttachment)
+            await http.delete("/admin/projects/" + props.itemId + "/media/" + deleteAttachment.id)
             setDeleteAttachmentLoading(false)
-            handleGetAttachments(props.itemId)
+            handleGetAttachments(props.itemId, true)
             handleDeleteAttachmentClose()
             enqueueSnackbar("Attachment deleted", { variant: "success" })
         } catch (err) {
-            console.log(err)
             setDeleteAttachmentLoading(false)
             enqueueSnackbar("Failed to delete attachment", { variant: "error" })
         }
@@ -421,10 +415,8 @@ export default function ItemDialog(props) {
                                                 }}
                                                 onprocessfiles={(error, file) => {
                                                     if (error) {
-                                                        console.log(error);
                                                         enqueueSnackbar("Failed to upload attachments", { variant: "error" })
                                                     } else {
-                                                        console.log(file);
                                                         handleGetAttachments(props.itemId)
                                                         setNewItemFiles([])
                                                         enqueueSnackbar("Attachments uploaded", { variant: "success" })
@@ -504,9 +496,9 @@ export default function ItemDialog(props) {
                 </DialogTitle>
                 <DialogContent>
                     <DialogContentText>
-                        Are you sure you want to delete this attachment?
-                        <br />
-                        Filename: {deleteAttachment}
+                        Are you sure you want to delete this project attachment?
+                        <br /><br />
+                        Filename: <br /><code>{deleteAttachment?.url}</code>
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>

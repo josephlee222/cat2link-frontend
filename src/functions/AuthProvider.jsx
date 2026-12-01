@@ -20,7 +20,6 @@ export function AuthProvider({ children }) {
                     setLoading(false)
                 }
             }).catch((err) => {
-                console.log(err)
                 setLoading(false)
             }
             )

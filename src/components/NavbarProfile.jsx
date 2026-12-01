@@ -45,7 +45,6 @@ export default function NavbarProfile() {
 
     function handlePopoverOpen(event) {
         setAnchorEl(event.currentTarget);
-        console.log(user)
         setIsPopoverOpen(true);
     }
 

@@ -41,7 +41,6 @@ export default function ProfileRoutes() {
 
     const handlePictureChange = (e) => {
         setLoadingPicture(true);
-        console.log(e);
         const formData = new FormData();
         formData.append("file", e.target.files[0]);
         http.post("/user/Upload", formData, { headers: { "Content-Type": "multipart/form-data" } }).then((res) => {

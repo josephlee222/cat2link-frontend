@@ -28,7 +28,6 @@ function Home() {
         http.get("/projects/").then((res) => {
             if (res.status === 200) {
                 var activities = res.data
-                console.log(activities.reverse())
                 setProjects(activities)
                 setLoading(false)
             }

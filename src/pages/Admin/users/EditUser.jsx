@@ -44,7 +44,6 @@ export default function EditUser() {
             })
             setLoading(false)
         } catch (err) {
-            console.log(err)
             enqueueSnackbar("Failed to load users", { variant: "error" })
         }
     }
@@ -68,7 +67,6 @@ export default function EditUser() {
                 navigate("/staff/users")
                 setUpdateLoading(false);
             } catch (err) {
-                console.log(err)
                 var message = err.response?.data?.message || err.response?.data?.Message || err.message
                 enqueueSnackbar("Unable to update user! " + message, { variant: "error" });
                 setUpdateLoading(false);

@@ -36,7 +36,6 @@ function Verify() {
 
                 navigate("/login")
             }).catch((err) => {
-                console.log(err.response)
                 if (err.response.status !== 409) {
                     enqueueSnackbar("Failed to verify your email address! " + err.response.data.error, { variant: "error" })
                     return navigate("/login")

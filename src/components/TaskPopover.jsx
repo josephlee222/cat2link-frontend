@@ -31,7 +31,6 @@ export default function TaskPopover(props) {
         } catch (err) {
             setDeleteLoading(false)
             setDeleteOpen(false)
-            console.log(err)
             enqueueSnackbar("Failed to delete task", { variant: "error" })
         }
     }
