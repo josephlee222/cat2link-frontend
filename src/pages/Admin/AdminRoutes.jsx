@@ -9,6 +9,7 @@ import { Container } from '@mui/material'
 import AdminUsersRoutes from './users/AdminUsersRoutes'
 import AdminHome from './AdminHome'
 import ProjectRoutes from './projects/ProjectRoutes'
+import CategoryRoutes from './categories/CategoryRoutes' 
 
 export const LayoutContext = createContext(null);
 
@@ -40,6 +41,7 @@ export default function AdminRoutes() {
                         <Route path="/projects/*" element={<ProjectRoutes />} />
                         <Route path="/test" element={<Test />} />
                         <Route path="/users/*" element={<AdminUsersRoutes />} />
+                        <Route path="/categories/*" element={<CategoryRoutes />} />
                     </Routes>
                 </Container>
             </LayoutContext.Provider>

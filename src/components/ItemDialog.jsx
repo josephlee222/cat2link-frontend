@@ -42,31 +42,40 @@ export default function ItemDialog(props) {
         initialValues: {
             name: "",
             description: "",
-            categoryId: 1,
+            category_id: 1,
+            year: 0,
+            short_description: "",
+            url: ""
         },
         validationSchema: Yup.object({
             name: Yup.string().required("Item name is required"),
+            year: Yup.number().required("Year is required"),
+            category_id: Yup.number().required("Category is required"),
             description: Yup.string().required("Description is required"),
-            categoryId: Yup.number().required("Category is required"),
+            short_description: Yup.string().required("Short description is required"),
+            url: Yup.string().url("Invalid URL")
         }),
         onSubmit: async (values) => {
-            if (values.name != project.name || values.description != project.description || values.categoryId != project.categoryId) {
+            if (values.name != project.name || values.description != project.description || values.category_id != project.category_id || values.year != project.year || values.short_description != project.short_description) {
                 // Perform update
                 setEditLoading(true)
 
                 var data = {
                     name: values.name,
                     description: values.description,
-                    categoryId: values.categoryId,
+                    category_id: values.category_id,
+                    year: values.year,
+                    short_description: values.short_description,
+                    url: values.url 
                 }
 
                 try {
-                    await http.put("/admin/items/" + props.itemId, data)
+                    await http.put("/admin/projects/" + props.itemId, data)
                     setEditLoading(false)
                     setEditMode(false)
-                    handleGetProject(props.projectId)
+                    handleGetProject(props.itemId)
+                    enqueueSnackbar("Project updated successfully", { variant: "success" })
 
-                    // Call onUpdate function if it exists
                     if (props.onUpdate) {
                         props.onUpdate()
                     }
@@ -93,7 +102,10 @@ export default function ItemDialog(props) {
                 editFormik.setValues({
                     name: result.name,
                     description: result.description,
-                    categoryId: result.category.id,
+                    category_id: result.category?.id,
+                    year: result.year,
+                    short_description: result.short_description,
+                    url: result.url || "",
                 })
                 setLoading(false)
                 setAttachmentLoading(false)
@@ -116,7 +128,10 @@ export default function ItemDialog(props) {
                 editFormik.setValues({
                     name: result.name,
                     description: result.description,
-                    categoryId: result.category.id,
+                    category_id: result.category?.id,
+                    year: result.year,
+                    short_description: result.short_description,
+                    url: result.url || "",
                 })
                 setAttachmentLoading(false)
                 setAttachmentError(false)
@@ -274,7 +289,7 @@ export default function ItemDialog(props) {
                                 <Grid2 size={{ xs: 12, sm: 8, md: 9 }}>
                                     {editMode && (
                                         <>
-                                            <Typography variant="body1" fontWeight={700}>Item Name</Typography>
+                                            <Typography variant="body1" fontWeight={700}>Project Name</Typography>
                                             <TextField
                                                 fullWidth
                                                 id="name"
@@ -292,29 +307,83 @@ export default function ItemDialog(props) {
                                     {!editMode && (
                                         <Typography variant="h5" fontWeight={700}>{project.name}</Typography>
                                     )}
-                                    <Typography fontSize={"0.75rem"} color='grey'>Project Year: {project.year}</Typography>
+                                    {!editMode && (
+                                        <Typography fontSize={"0.75rem"} color='grey'>Project Year: {project.year}</Typography>
+                                    )}
+                                    {editMode && (
+                                        <>
+                                            <Grid2 container spacing={1}>
+                                                <Grid2 size={{ xs: 12, md: 6 }}>
+                                                    <Typography variant="body1" fontWeight={700}>Project Year</Typography>
+                                                    <TextField
+                                                        fullWidth
+                                                        id="year"
+                                                        name="year"
+                                                        hiddenLabel
+                                                        value={editFormik.values.year}
+                                                        onChange={editFormik.handleChange}
+                                                        error={editFormik.touched.year && Boolean(editFormik.errors.year)}
+                                                        helperText={editFormik.touched.year && editFormik.errors.year}
+                                                        sx={{ mb: "0.5rem" }}
+                                                        size='small'
+                                                    />
+                                                </Grid2>
+                                                <Grid2 size={{ xs: 12, md: 6 }}>
+                                                    <Typography variant="body1" fontWeight={700}>Project URL</Typography>
+                                                    <TextField
+                                                        fullWidth
+                                                        id="url"
+                                                        name="url"
+                                                        hiddenLabel
+                                                        value={editFormik.values.url}
+                                                        onChange={editFormik.handleChange}
+                                                        error={editFormik.touched.url && Boolean(editFormik.errors.url)}
+                                                        helperText={editFormik.touched.url && editFormik.errors.url}
+                                                        sx={{ mb: "0.5rem" }}
+                                                        size='small'
+                                                    />
+                                                </Grid2>
+                                            </Grid2>
+                                        </>
+                                    )}
+
                                     <Divider sx={{ my: "0.5rem" }} />
                                     <Box mb={"1rem"}>
                                         <Typography variant="body1" fontWeight={700}>About the Project</Typography>
                                         {editMode && (
-                                            <TextField
-                                                fullWidth
-                                                multiline
-                                                minRows={5}
-                                                id="description"
-                                                name="description"
-                                                hiddenLabel
-                                                value={editFormik.values.description}
-                                                onChange={editFormik.handleChange}
-                                                error={editFormik.touched.description && Boolean(editFormik.errors.description)}
-                                                helperText={editFormik.touched.description && editFormik.errors.description}
-                                                sx={{ mb: "0.5rem" }}
-                                                size='small'
-                                            />
+                                            <>
+                                                <TextField
+                                                    fullWidth
+                                                    multiline
+                                                    minRows={2}
+                                                    id="short_description"
+                                                    name="short_description"
+                                                    hiddenLabel
+                                                    value={editFormik.values.short_description}
+                                                    onChange={editFormik.handleChange}
+                                                    error={editFormik.touched.short_description && Boolean(editFormik.errors.short_description)}
+                                                    helperText={editFormik.touched.short_description && editFormik.errors.short_description}
+                                                    sx={{ mb: "0.5rem" }}
+                                                    size='small'
+                                                />
+                                                <TextField
+                                                    fullWidth
+                                                    multiline
+                                                    minRows={5}
+                                                    id="description"
+                                                    name="description"
+                                                    hiddenLabel
+                                                    value={editFormik.values.description}
+                                                    onChange={editFormik.handleChange}
+                                                    error={editFormik.touched.description && Boolean(editFormik.errors.description)}
+                                                    helperText={editFormik.touched.description && editFormik.errors.description}
+                                                    sx={{ mb: "0.5rem" }}
+                                                    size='small'
+                                                />
+                                            </>
                                         )}
                                         {!editMode && (
                                             <>
-
                                                 <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
                                                     {project.description}
                                                 </Typography>
@@ -451,13 +520,13 @@ export default function ItemDialog(props) {
                                                 <TextField
                                                     select
                                                     fullWidth
-                                                    id="categoryId"
-                                                    name="categoryId"
+                                                    id="category_id"
+                                                    name="category_id"
                                                     hiddenLabel
-                                                    value={editFormik.values.categoryId}
+                                                    value={editFormik.values.category_id}
                                                     onChange={editFormik.handleChange}
-                                                    error={editFormik.touched.categoryId && Boolean(editFormik.errors.categoryId)}
-                                                    helperText={editFormik.touched.categoryId && editFormik.errors.categoryId}
+                                                    error={editFormik.touched.category_id && Boolean(editFormik.errors.category_id)}
+                                                    helperText={editFormik.touched.category_id && editFormik.errors.category_id}
                                                     size='small'
 
                                                 >
@@ -470,7 +539,12 @@ export default function ItemDialog(props) {
                                             )}
                                             {!editMode && (
                                                 <>
-                                                    <Chip icon={<CategoryRounded />} label={project.category.name} color="info" size='small' />
+                                                    {project.category?.name && (
+                                                        <Chip icon={<CategoryRounded />} label={project.category?.name} color="info" size='small' />
+                                                    )}
+                                                    {!project.category?.name && (
+                                                        <Chip icon={<CategoryRounded />} label="No Category" color="warning" size='small' />
+                                                    )}
                                                 </>
                                             )}
 
