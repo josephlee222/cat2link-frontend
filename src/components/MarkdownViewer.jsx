@@ -1,6 +1,7 @@
 import { MuiMarkdown, defaultOverrides } from 'mui-markdown';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
+import Box from '@mui/material/Box';
 
 const headingOverrides = {
     ...defaultOverrides,
@@ -35,6 +36,29 @@ const headingOverrides = {
     quote: {
         component: Typography,
         props: { variant: 'body2', component: 'blockquote', gutterBottom: true, sx: { borderLeft: '4px solid lightgrey', paddingLeft: '8px', margin: '8px 0' } },
+    },
+    kbd: {
+        component: Box,
+        props: {
+            component: 'kbd',
+            sx: {
+                display: 'inline-block',
+                px: 0.75,
+                py: 0.2,
+                mx: 0.25,
+                fontFamily: 'monospace',
+                fontSize: '0.8em',
+                fontWeight: 600,
+                lineHeight: 1.2,
+                color: 'text.primary',
+                bgcolor: 'grey.50',
+                border: '1px solid',
+                borderColor: 'grey.300',
+                borderBottomWidth: '2px', // Subtle 3D keycap edge
+                borderRadius: .75,
+                boxShadow: '0 1px 0 rgba(0,0,0,0.08)',
+            },
+        },
     },
 };
 
