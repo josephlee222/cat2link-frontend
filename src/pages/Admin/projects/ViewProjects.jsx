@@ -381,6 +381,7 @@ function ViewProjects() {
                                 acceptedFileTypes={['image/*']}
                                 disabled={createLoading}
                                 imagePreviewMaxHeight={200}
+                                maxParallelUploads={3}
                                 server={{
                                     url: filepondUrl,
                                     process: {

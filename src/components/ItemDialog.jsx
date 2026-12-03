@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar } from '@mui/material';
+import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar, ToggleButtonGroup, ToggleButton } from '@mui/material';
 import { useNavigate, Link } from 'react-router-dom';
-import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded } from '@mui/icons-material';
+import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded, VisibilityRounded } from '@mui/icons-material';
 import UserInfoPopover from './UserInfoPopover';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
 import { LoadingButton } from '@mui/lab';
 import { enqueueSnackbar } from 'notistack';
 import { FilePond } from 'react-filepond';
+import { MuiMarkdown } from 'mui-markdown'
+import { MarkdownViewer } from './MarkdownViewer';
 import http from '../http'
 
 export default function ItemDialog(props) {
@@ -33,6 +35,7 @@ export default function ItemDialog(props) {
     const [filepondUrl, setFilepondUrl] = useState(null)
     const [filepondToken, setFilepondToken] = useState(null)
     const [newItemFiles, setNewItemFiles] = useState([])
+    const [preview, setPreview] = useState("edit")
     const filepondRef = useRef(null)
     const theme = useTheme()
     const api_url = import.meta.env.VITE_API_URL
@@ -66,7 +69,7 @@ export default function ItemDialog(props) {
                     category_id: values.category_id,
                     year: values.year,
                     short_description: values.short_description,
-                    url: values.url 
+                    url: values.url
                 }
 
                 try {
@@ -151,6 +154,12 @@ export default function ItemDialog(props) {
             handleGetAttachments(props.itemId, true)
         } catch (err) {
             enqueueSnackbar("Failed to update thumbnail", { variant: "error" })
+        }
+    }
+
+    const handlePreview = (event, newPreview) => {
+        if (newPreview !== null) {
+            setPreview(newPreview)
         }
     }
 
@@ -366,28 +375,57 @@ export default function ItemDialog(props) {
                                                     sx={{ mb: "0.5rem" }}
                                                     size='small'
                                                 />
-                                                <TextField
-                                                    fullWidth
-                                                    multiline
-                                                    minRows={5}
-                                                    id="description"
-                                                    name="description"
-                                                    hiddenLabel
-                                                    value={editFormik.values.description}
-                                                    onChange={editFormik.handleChange}
-                                                    error={editFormik.touched.description && Boolean(editFormik.errors.description)}
-                                                    helperText={editFormik.touched.description && editFormik.errors.description}
-                                                    sx={{ mb: "0.5rem" }}
-                                                    size='small'
-                                                />
+                                                {preview === "preview" && (
+                                                    <Card variant="outlined" sx={{ mb: "0.5rem" }}>
+                                                        <CardContent>
+                                                            <Typography variant="caption" color="textSecondary">
+                                                                Markdown Preview
+                                                            </Typography>
+                                                            <Divider sx={{ mt: "0.5rem" }} />
+                                                            <Box mt={2}>
+                                                                <MarkdownViewer content={editFormik.values.description} />
+                                                            </Box>
+                                                        </CardContent>
+                                                    </Card>
+                                                )}
+                                                {preview === "edit" && (
+                                                    <TextField
+                                                        fullWidth
+                                                        multiline
+                                                        minRows={5}
+                                                        id="description"
+                                                        name="description"
+                                                        hiddenLabel
+                                                        value={editFormik.values.description}
+                                                        onChange={editFormik.handleChange}
+                                                        error={editFormik.touched.description && Boolean(editFormik.errors.description)}
+                                                        helperText={editFormik.touched.description && editFormik.errors.description}
+                                                        sx={{ mb: "0.5rem" }}
+                                                        size='small'
+                                                    />
+                                                )}
+                                                <Box sx={{ display: "flex", justifyContent: "flex-end", mb: "0.5rem" }}>
+                                                    <ToggleButtonGroup
+                                                        value={preview}
+                                                        exclusive
+                                                        onChange={handlePreview}
+                                                        aria-label="Markdown preview"
+                                                        size="small"
+                                                    >
+                                                        <ToggleButton value="edit" aria-label="edit">
+                                                            <EditRounded />
+                                                        </ToggleButton>
+                                                        <ToggleButton value="preview" aria-label="preview">
+                                                            <VisibilityRounded />
+                                                        </ToggleButton>
+                                                    </ToggleButtonGroup>
+                                                </Box>
                                             </>
                                         )}
                                         {!editMode && (
-                                            <>
-                                                <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
-                                                    {project.description}
-                                                </Typography>
-                                            </>
+                                            <Box sx={{ whiteSpace: "pre-wrap", mt: ".5rem" }}>
+                                                <MarkdownViewer content={project.description} />
+                                            </Box>
                                         )}
                                     </Box>
                                     <Box>
@@ -497,6 +535,7 @@ export default function ItemDialog(props) {
                                                 allowProcess={true}
                                                 allowReplace={false}
                                                 allowReorder={true}
+                                                maxParallelUploads={3}
                                                 acceptedFileTypes={['image/*']}
                                                 imagePreviewMaxHeight={200}
                                                 server={{
