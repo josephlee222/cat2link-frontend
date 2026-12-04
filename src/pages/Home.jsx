@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, Container, Typography, Box, Card, Skeleton, CardContent, CardMedia, Chip, Stack, Grid2, useTheme, CardActions } from '@mui/material'
-import { CategoryRounded, InfoRounded, WebRounded } from '@mui/icons-material';
+import { Button, Container, Typography, Box, Card, Skeleton, CardContent, CardMedia, Chip, Stack, Grid2, useTheme, CardActions, Collapse, Alert } from '@mui/material'
+import { CategoryRounded, InfoRounded, WebRounded, ConstructionRounded, CloseRounded } from '@mui/icons-material';
 import titleHelper from '../functions/helpers';
 import { useSnackbar } from "notistack";
 import http from '../http';
@@ -20,6 +20,7 @@ function Home() {
     const { enqueueSnackbar } = useSnackbar();
     const [projects, setProjects] = useState([])
     const theme = useTheme()
+    const [alert, setAlert] = useState(true)
     const bucket_url = import.meta.env.VITE_BUCKET_URL
 
 
@@ -32,9 +33,9 @@ function Home() {
                 setLoading(false)
             }
         }).catch((err) => {
-                enqueueSnackbar("Failed to load activities! " + err.response.data.message, { variant: "error" });
-                setLoading(false)
-            }
+            enqueueSnackbar("Failed to load activities! " + err.response.data.message, { variant: "error" });
+            setLoading(false)
+        }
         )
     }
 
@@ -65,7 +66,7 @@ function Home() {
                                 <Button variant="white" color="secondary" sx={{ mt: "1rem" }} component={Link} to="/projects" startIcon={<WebRounded />}>View Projects</Button>
                                 <Button variant="secondary_inverted" color="secondary" sx={{ mt: "1rem" }} component={Link} to="/about" startIcon={<InfoRounded />}>About Me</Button>
                             </Stack>
-                            
+
                         </Box>
                         <Box>
                             <img src="/icon-512-maskable.png" alt="Hero" style={{ width: "100%", maxWidth: "300px", borderRadius: "15%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)" }} />
@@ -74,8 +75,21 @@ function Home() {
                 </Container>
             </Box>
             <Container maxWidth="xl">
+                <Collapse in={alert} sx={{ mt: "1rem" }}>
+                    <Alert severity="warning" onClose={() => { setAlert(false) }} icon={<ConstructionRounded fontSize="inherit" />}>
+                        <Typography variant="p" fontWeight={700}>Welcome to the new version of the portfolio</Typography><br />
+                        <Typography variant="p">This website is still under development and may not have all projects listed. Certain pages or features may be incomplete.</Typography><br />
+                        <Typography variant="p">Go back to the previous version of the website at </Typography><Link target="_blank" to="https://cat2.link">https://cat2.link</Link>
+                    </Alert>
+                </Collapse>
                 <Typography variant="h5" my={"2rem"} fontWeight={700} sx={{ borderBottom: "3px dashed " + theme.palette.primary.main, width: "fit-content" }}>Latest Projects</Typography>
-                <Grid2 container spacing={2} sx={{ mb: "1rem"}}>
+                {projects.length === 0 && !loading && (
+                    <Stack direction={"column"} spacing={'0.5rem'} py={"2rem"} sx={{ justifyContent: "center", alignItems: "center", borderRadius: "10px", border: "1px solid lightgrey" }}>
+                        <CloseRounded sx={{ height: "32px", width: "32px", color: "grey" }} />
+                        <Typography variant="body1" color="grey">No Projects Yet</Typography>
+                    </Stack>
+                )}
+                <Grid2 container spacing={2} sx={{ mb: "1rem" }}>
                     {// If projects are loading, show skeleton loaders instead of the projects}
                         loading && [1, 2, 3].map((i) => (
                             <Grid2 size={{ lg: 4, sm: 6, xs: 12 }} key={i}>
@@ -85,9 +99,8 @@ function Home() {
                                         <Stack direction="column" spacing={"0.5rem"}>
                                             <Skeleton variant="text" width={"15rem"} height={48} animation="wave" />
                                             <Skeleton variant="text" width={"7rem"} height={24} animation="wave" />
-                                            
                                         </Stack>
-                                        <Skeleton variant="text" width={"5rem"} height={32} sx={{mt: "1rem"}} animation="wave" />
+                                        <Skeleton variant="text" width={"5rem"} height={32} sx={{ mt: "1rem" }} animation="wave" />
                                     </CardContent>
                                 </Card>
                             </Grid2>
@@ -116,7 +129,6 @@ function Home() {
                                 </Card>
                             </Grid2>
                         ))}
-                    
                 </Grid2>
             </Container>
             <ItemDialog open={detailsDialogOpen} onClose={handleDetailsClose} itemId={detailsId} guestMode />
