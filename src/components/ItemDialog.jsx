@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar, ToggleButtonGroup, ToggleButton } from '@mui/material';
+import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar, ToggleButtonGroup, ToggleButton, ButtonBase } from '@mui/material';
 import { useNavigate, Link } from 'react-router-dom';
-import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded, VisibilityRounded } from '@mui/icons-material';
+import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded, VisibilityRounded, OpenInNewRounded } from '@mui/icons-material';
 import UserInfoPopover from './UserInfoPopover';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
@@ -13,7 +13,6 @@ import { MarkdownViewer } from './MarkdownViewer';
 import http from '../http'
 
 export default function ItemDialog(props) {
-    const navigate = useNavigate()
     const [project, setProject] = useState(null)
     const [loading, setLoading] = useState(true)
     const [attachments, setAttachments] = useState([])
@@ -27,7 +26,6 @@ export default function ItemDialog(props) {
     const [TaskPopoverAnchorEl, setTaskPopoverAnchorEl] = useState(null)
     const [editLoading, setEditLoading] = useState(false)
     const [editMode, setEditMode] = useState(false)
-    const [loadingUploadAttachment, setLoadingUploadAttachment] = useState(false)
     const [deleteAttachment, setDeleteAttachment] = useState(null)
     const [deleteAttachmentOpen, setDeleteAttachmentOpen] = useState(false)
     const [deleteAttachmentLoading, setDeleteAttachmentLoading] = useState(false)
@@ -38,8 +36,15 @@ export default function ItemDialog(props) {
     const [preview, setPreview] = useState("edit")
     const filepondRef = useRef(null)
     const theme = useTheme()
+
+    const isXs = useMediaQuery(theme.breakpoints.only('xs'));
+
     const api_url = import.meta.env.VITE_API_URL
-    const bucket_url = import.meta.env.VITE_BUCKET_URL
+
+    const getCols = () => {
+        if (isXs) return 2;
+        return 3;
+    }
 
     const editFormik = useFormik({
         initialValues: {
@@ -249,6 +254,9 @@ export default function ItemDialog(props) {
                         <Typography sx={{ ml: 2, flex: 1 }} variant="h6" component="div">
                             Project Details
                         </Typography>
+                        {(project && !loading && !error && !editMode && project.url !== null) && (
+                            <Button href={project.url} target="_blank" startIcon={<OpenInNewRounded />} color="inherit">Visit</Button>
+                        )}
                         {(project && !loading && !error && !editMode && !props.guestMode) && (
                             <Button onClick={() => setEditMode(true)} startIcon={<EditRounded />} color="inherit">Edit</Button>
                         )}
@@ -450,21 +458,23 @@ export default function ItemDialog(props) {
                                             </Stack>
                                         )}
                                         {props.guestMode && (
-                                            <ImageList cols={3} gap={8}>
+                                            <ImageList cols={getCols()} gap={8} variant="masonry">
                                                 {(attachments && !attachmentLoading) && attachments.map(attachment => (
-                                                    <ImageListItem key={attachment.id}>
-                                                        <img
-                                                            src={api_url + "/projects/media/" + attachment.url}
-                                                            alt={attachment.alt_text}
-                                                            onError={(e) => { e.target.src = "/unknown.png"; e.target.style.objectFit = "cover"; }}
-                                                            style={{ objectFit: "contain", backgroundColor: "lightgrey" }}
-                                                        />
-                                                        <ImageListItemBar title={attachment.alt_text} position="top" sx={{
-                                                            background:
-                                                                'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, ' +
-                                                                'rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)',
-                                                        }} />
-                                                    </ImageListItem>
+                                                    <ButtonBase href={api_url + "/projects/media/" + attachment.url} target="_blank">
+                                                        <ImageListItem key={attachment.id}>
+                                                            <img
+                                                                src={api_url + "/projects/media/" + attachment.url}
+                                                                alt={attachment.alt_text}
+                                                                onError={(e) => { e.target.src = "/unknown.png"; e.target.style.objectFit = "cover"; }}
+                                                                style={{ objectFit: "contain", backgroundColor: "lightgrey" }}
+                                                            />
+                                                            <ImageListItemBar title={attachment.alt_text} position="top" sx={{
+                                                                background:
+                                                                    'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, ' +
+                                                                    'rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)',
+                                                            }} />
+                                                        </ImageListItem>
+                                                    </ButtonBase>
                                                 ))}
                                             </ImageList>
                                         )}
@@ -588,17 +598,17 @@ export default function ItemDialog(props) {
                                             )}
 
                                         </Grid2>
-                                        <Grid2 size={{ xs: 12 }}>
+                                        {/* <Grid2 size={{ xs: 12 }}>
                                             <Typography variant="body1" fontWeight={700}>Group Members</Typography>
                                             <Chip icon={<PersonRounded />} label={project.created_by} size='small' onClick={(e) => { handleShowUserInformation(e, project.created_by) }} />
-                                        </Grid2>
+                                        </Grid2> */}
                                     </Grid2>
                                 </Grid2>
                             </Grid2>
                         </>
                     )}
                 </DialogContent>
-            </Dialog>
+            </Dialog >
             <Dialog
                 open={deleteAttachmentOpen}
                 onClose={handleDeleteAttachmentClose}
