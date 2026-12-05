@@ -56,7 +56,7 @@ export default function AdminHome() {
                 <Card>
                     <CardContent>
                         <CardTitle title="Admin Menu" icon={<AppsRounded />} />
-                        <Grid2 container spacing={2} mt={"0"}>
+                        <Grid2 container spacing={2} sx={{mt: 2}}>
                             <Grid2 size={{ xs: 12, md: 6 }}>
                                 <Card variant='draggable'>
                                     <ButtonBase className={classes.outerDiv} component={Link} to="/staff/projects" sx={{ width: "100%", justifyContent: 'start' }}>
