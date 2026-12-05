@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Button, Container, Typography, Box, Card, Skeleton, CardContent, CardMedia, Chip, Stack, Grid2, useTheme, CardActions, Collapse, Alert, Link } from '@mui/material'
+import { Link } from 'react-router-dom'
+import { Button, Container, Typography, Box, Card, Skeleton, CardContent, CardMedia, Chip, Stack, Grid2, useTheme, CardActions, Collapse, Alert } from '@mui/material'
 import { CategoryRounded, InfoRounded, WebRounded, ConstructionRounded, CloseRounded } from '@mui/icons-material';
 import titleHelper from '../functions/helpers';
 import { useSnackbar } from "notistack";
@@ -78,7 +79,7 @@ function Home() {
                     <Alert severity="warning" onClose={() => { setAlert(false) }} icon={<ConstructionRounded fontSize="inherit" />}>
                         <Typography variant="p" fontWeight={700}>Welcome to the new version of the portfolio</Typography><br />
                         <Typography variant="p">This website is still under development and may not have all projects listed. Certain pages or features may be incomplete.</Typography><br />
-                        <Typography variant="p">Go back to the previous version of the website at </Typography><Link target="_blank" href="https://cat2.link">https://cat2.link</Link>
+                        <Typography variant="p">Go back to the previous version of the website at </Typography><Link target="_blank" to="https://cat2.link">https://cat2.link</Link>
                     </Alert>
                 </Collapse>
                 <Typography variant="h5" my={"2rem"} fontWeight={700} sx={{ borderBottom: "3px dashed " + theme.palette.primary.main, width: "fit-content" }}>Latest Projects</Typography>
