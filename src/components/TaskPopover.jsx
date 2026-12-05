@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, MenuItem, ListItemIcon, Divider, ListItemText, useTheme, Dialog, DialogContent, DialogTitle, DialogContentText, DialogActions, Button } from '@mui/material'
 import { useNavigate } from 'react-router-dom';
 import { InfoRounded, CloseRounded, DeleteRounded, SwapHorizRounded } from '@mui/icons-material';
-import { LoadingButton } from '@mui/lab';
+import LoadingButton from '@mui/material/Button';
 import http from '../http';
 import { enqueueSnackbar } from 'notistack';
 

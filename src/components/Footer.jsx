@@ -13,15 +13,15 @@ function Footer() {
                     }}
                 >
                     <Typography variant='p' color='primary' sx={{ fontWeight: 700 }}>ReclaimIt</Typography>
-                    <Grid container spacing={2}>
+                    <Grid2 container spacing={2}>
 
-                        <Grid item xs={12} lg={6}>
+                        <Grid2 size={{ xs: 12, lg: 6 }}>
                             <Stack spacing={2} direction={{ sx: "column", lg: "row" }} color={"primary.main"}>
                                 <Button color='inherit' startIcon={<HomeIcon />} LinkComponent={Link} variant="text" to="/">Home</Button>
                                 <Button color='inherit' startIcon={<ContactPageRounded />} LinkComponent={Link} variant="text" to="/">Contact Us</Button>
                             </Stack>
-                        </Grid>
-                        <Grid item xs={12} lg={6}>
+                        </Grid2>
+                        <Grid2 size={{ xs: 12, lg: 6 }}>
                             <Stack spacing={2} direction={"row"} justifyContent={{ xs: "center", md: "start" }} color={"primary.main"}>
                                 <Box display={"flex"} alignItems={"center"}>
                                     <EmailRounded sx={{ marginRight: "1rem" }} />
@@ -42,8 +42,8 @@ function Footer() {
                                     </Box>
                                 </Box>
                             </Stack>
-                        </Grid>
-                    </Grid>
+                        </Grid2>
+                    </Grid2>
 
                 </Container> */}
                 <Box sx={{ textAlign: "center", margin: "1rem" }}>

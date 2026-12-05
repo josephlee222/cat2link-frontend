@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { AppContext } from '../../App'
-import { Card, CardContent, Grid, Typography, ButtonBase, Stack, Box } from '@mui/material'
+import { Card, CardContent, Grid2, Typography, ButtonBase, Stack, Box } from '@mui/material'
 import { makeStyles } from '@mui/styles'
 import { AppsRounded, AddRounded, FlagRounded, PeopleRounded, CategoryRounded, WebRounded } from '@mui/icons-material'
 import CardTitle from '../../components/CardTitle'
@@ -56,8 +56,8 @@ export default function AdminHome() {
                 <Card>
                     <CardContent>
                         <CardTitle title="Admin Menu" icon={<AppsRounded />} />
-                        <Grid container spacing={2} mt={"0"}>
-                            <Grid item xs={12} md={6}>
+                        <Grid2 container spacing={2} mt={"0"}>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <Card variant='draggable'>
                                     <ButtonBase className={classes.outerDiv} component={Link} to="/staff/projects" sx={{ width: "100%", justifyContent: 'start' }}>
                                         <CardContent sx={{ color: "primary.main" }}>
@@ -72,8 +72,8 @@ export default function AdminHome() {
                                         <WebRounded className={classes.divIcon} sx={iconStyles} />
                                     </ButtonBase>
                                 </Card>
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <Card variant='draggable'>
                                     <ButtonBase className={classes.outerDiv} component={Link} to="/staff/projects?new=true" sx={{ width: "100%", justifyContent: 'start' }}>
                                         <CardContent sx={{ color: "primary.main" }}>
@@ -88,8 +88,8 @@ export default function AdminHome() {
                                         <AddRounded className={classes.divIcon} sx={iconStyles} />
                                     </ButtonBase>
                                 </Card>
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <Card variant='draggable'>
                                     <ButtonBase className={classes.outerDiv} component={Link} to="/staff/users" sx={{ width: "100%", justifyContent: 'start' }}>
                                         <CardContent sx={{ color: "primary.main" }}>
@@ -104,8 +104,8 @@ export default function AdminHome() {
                                         <PeopleRounded className={classes.divIcon} sx={iconStyles} />
                                     </ButtonBase>
                                 </Card>
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <Card variant='draggable'>
                                     <ButtonBase className={classes.outerDiv} component={Link} to="/staff/categories" sx={{ width: "100%", justifyContent: 'start' }}>
                                         <CardContent sx={{ color: "primary.main" }}>
@@ -120,8 +120,8 @@ export default function AdminHome() {
                                         <CategoryRounded className={classes.divIcon} sx={iconStyles} />
                                     </ButtonBase>
                                 </Card>
-                            </Grid>
-                        </Grid>
+                            </Grid2>
+                        </Grid2>
 
                     </CardContent>
                 </Card>

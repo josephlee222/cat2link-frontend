@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Container, Button, Card, Grid, CardContent, Box, TextField } from "@mui/material";
+import { Container, Button, Card, Grid2, CardContent, Box, TextField } from "@mui/material";
 import CardTitle from "../components/CardTitle";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -11,7 +11,7 @@ import PasswordRoundedIcon from '@mui/icons-material/PasswordRounded';
 import GoogleIcon from '@mui/icons-material/Google';
 import http from "../http";
 import { AppContext } from "../App";
-import { LoadingButton } from "@mui/lab";
+import LoadingButton from "@mui/material/Button";
 import PageHeader from "../components/PageHeader";
 
 import titleHelper from "../functions/helpers";
@@ -76,16 +76,16 @@ export default function Register() {
         <>
             <PageHeader title="Welcome Back" icon={LoginIcon} navTitle="Register" />
             <Container sx={{ mt: "2rem", mb: "1rem" }} maxWidth="lg">
-                <Grid container spacing={2} justifyContent={"center"} mb={"2rem"}>
-                    <Grid item xs={6} md={2}>
+                <Grid2 container spacing={2} justifyContent={"center"} mb={"2rem"}>
+                    <Grid2 size={{ xs: 6, md: 2 }}>
                         <Button variant="secondary" fullWidth sx={{ fontWeight: 700 }} LinkComponent={Link} to="/login">Login</Button>
-                    </Grid>
-                    <Grid item xs={6} md={2}>
+                    </Grid2>
+                    <Grid2 size={{ xs: 6, md: 2 }}>
                         <Button variant="contained" fullWidth sx={{ fontWeight: 700 }}>Register</Button>
-                    </Grid>
-                </Grid>
-                <Grid container spacing={2} justifyContent={"center"}>
-                    <Grid item xs={12} md={6}>
+                    </Grid2>
+                </Grid2>
+                <Grid2 container spacing={2} justifyContent={"center"}>
+                    <Grid2 size={{ xs: 12, md: 6 }}>
                         <Card>
                             <CardContent>
                                 <CardTitle title="Register with E-mail" icon={<PasswordRoundedIcon />} />
@@ -148,22 +148,22 @@ export default function Register() {
                                 </Box>
                             </CardContent>
                         </Card>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
+                    </Grid2>
+                    <Grid2 size={{ xs: 12, md: 6 }}>
                         <Card>
                             <CardContent>
                                 <CardTitle title="Easy Registration" icon={<KeyRoundedIcon />} />
-                                <Grid container spacing={2}>
-                                    <Grid item xs={6}>
+                                <Grid2 container spacing={2}>
+                                    <Grid2 size={{ xs: 6 }}>
                                         <LoadingButton fullWidth variant="secondary" sx={{ mt: "1rem" }} startIcon={<GoogleIcon />} loading={loading}>
                                             Google
                                         </LoadingButton>
-                                    </Grid>
-                                </Grid>
+                                    </Grid2>
+                                </Grid2>
                             </CardContent>
                         </Card>
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
             </Container>
 
         </>

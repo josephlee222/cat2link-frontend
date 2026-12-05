@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
-import { Card, CardContent, Box, TextField, Grid, Alert } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
+import { Card, CardContent, Box, TextField, Grid2, Alert } from '@mui/material';
+import LoadingButton from '@mui/material/Button';
 
 
 import CardTitle from "../../../components/CardTitle";
@@ -80,9 +80,9 @@ function BroadcastNotification() {
                                 helperText={formik.touched.title && formik.errors.title}
                                 sx={{ mb: "1rem" }}
                             />
-                            <Grid container spacing={2}>
+                            <Grid2 container spacing={2}>
 
-                                <Grid item xs={12} sm={6}>
+                                <Grid2 size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         fullWidth
                                         id="action"
@@ -94,8 +94,8 @@ function BroadcastNotification() {
                                         error={formik.touched.action && Boolean(formik.errors.action)}
                                         helperText={formik.touched.action && formik.errors.action}
                                     />
-                                </Grid>
-                                <Grid item xs={12} sm={6}>
+                                </Grid2>
+                                <Grid2 size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         fullWidth
                                         id="actionUrl"
@@ -107,8 +107,8 @@ function BroadcastNotification() {
                                         error={formik.touched.actionUrl && Boolean(formik.errors.actionUrl)}
                                         helperText={formik.touched.actionUrl && formik.errors.actionUrl}
                                     />
-                                </Grid>
-                            </Grid>
+                                </Grid2>
+                            </Grid2>
                             <TextField
                                 fullWidth
                                 id="subtitle"

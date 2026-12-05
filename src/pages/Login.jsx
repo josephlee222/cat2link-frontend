@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Container, Button, Card, Grid, CardContent, Box, TextField, Dialog, DialogActions, DialogContent, DialogTitle, DialogContentText, useTheme, Stack, Stepper, Step, StepLabel } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
+import { Container, Button, Card, Grid2, CardContent, Box, TextField, Dialog, DialogActions, DialogContent, DialogTitle, DialogContentText, useTheme, Stack, Stepper, Step, StepLabel } from "@mui/material";
+import LoadingButton from "@mui/material/Button";
 import CardTitle from "../components/CardTitle";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -254,16 +254,16 @@ export default function Login() {
         <>
             <PageHeader icon={LoginRounded} title="Welcome Back" navTitle="Login" />
             <Container sx={{ mt: "2rem", mb: "1rem" }} maxWidth="sm">
-                {/* <Grid container spacing={2} justifyContent={"center"} mb={"2rem"}>
-                    <Grid item xs={6} md={2}>
+                {/* <Grid2 container spacing={2} justifyContent={"center"} mb={"2rem"}>
+                    <Grid2 size={{ xs: 6, md: 2 }}>
                         <Button variant="contained" fullWidth sx={{ fontWeight: 700 }}>Login</Button>
-                    </Grid>
-                    <Grid item xs={6} md={2}>
+                    </Grid2>
+                    <Grid2 size={{ xs: 6, md: 2 }}>
                         <Button variant="secondary" fullWidth sx={{ fontWeight: 700 }} LinkComponent={Link} to="/register">Register</Button>
-                    </Grid>
-                </Grid> */}
-                <Grid container spacing={2} justifyContent={"center"}>
-                    <Grid item xs={12} md={12}>
+                    </Grid2>
+                </Grid2> */}
+                <Grid2 container spacing={2} justifyContent={"center"}>
+                    <Grid2 size={{ xs: 12, md: 12 }}>
                         <Card>
                             <CardContent>
                                 <CardTitle title="Login with Username" icon={<PasswordRounded />} />
@@ -323,8 +323,8 @@ export default function Login() {
                                 </Box>
                             </CardContent>
                         </Card>
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
             </Container>
             <Dialog open={resetPasswordDialog} maxWidth={"sm"} fullWidth onClose={handleResetPasswordDialogClose}>
                 <DialogTitle>Forgot Password</DialogTitle>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
-import { Card, CardContent, Box, TextField, Grid, Alert, MenuItem } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
+import { Card, CardContent, Box, TextField, Grid2, Alert, MenuItem } from '@mui/material';
+import LoadingButton from '@mui/material/Button';
 
 import AddIcon from '@mui/icons-material/Add';
 import CardTitle from "../../../components/CardTitle";
@@ -84,8 +84,8 @@ function CreateUser() {
                         <CardTitle title="Create User" icon={<PersonAddRounded />} />
                         <Box component="form" mt={3}>
 
-                            <Grid container spacing={2}>
-                                <Grid item xs={12}>
+                            <Grid2 container spacing={2}>
+                                <Grid2 size={{ xs: 12 }}>
                                     <TextField
                                         fullWidth
                                         id="name"
@@ -97,8 +97,8 @@ function CreateUser() {
                                         error={formik.touched.name && Boolean(formik.errors.name)}
                                         helperText={formik.touched.name && formik.errors.name}
                                     />
-                                </Grid>
-                                <Grid item xs={12} sm={6}>
+                                </Grid2>
+                                <Grid2 size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         fullWidth
                                         id="username"
@@ -110,8 +110,8 @@ function CreateUser() {
                                         error={formik.touched.username && Boolean(formik.errors.username)}
                                         helperText={formik.touched.username && formik.errors.username}
                                     />
-                                </Grid>
-                                <Grid item xs={12} md={6}>
+                                </Grid2>
+                                <Grid2 size={{ xs: 12, md: 6 }}>
                                     {/* Select for user role permissions */}
                                     <TextField
                                         select
@@ -129,8 +129,8 @@ function CreateUser() {
                                         <MenuItem value="farmManager">Farm Manager</MenuItem> */}
                                         <MenuItem value="admin">Admin</MenuItem>
                                     </TextField>
-                                </Grid>
-                                <Grid item xs={12} sm={6}>
+                                </Grid2>
+                                <Grid2 size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         fullWidth
                                         id="password"
@@ -143,8 +143,8 @@ function CreateUser() {
                                         error={formik.touched.password && Boolean(formik.errors.password)}
                                         helperText={formik.touched.password && formik.errors.password}
                                     />
-                                </Grid>
-                                <Grid item xs={12} sm={6}>
+                                </Grid2>
+                                <Grid2 size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         fullWidth
                                         id="email"
@@ -156,9 +156,9 @@ function CreateUser() {
                                         error={formik.touched.email && Boolean(formik.errors.email)}
                                         helperText={formik.touched.email && formik.errors.email}
                                     />
-                                </Grid>
+                                </Grid2>
                                 
-                            </Grid>
+                            </Grid2>
                             <Alert severity="warning" sx={{ my: "1rem" }}>E-mail address and username must be unique and cannot be changed after creation.</Alert>
                             <LoadingButton
                                 variant="contained"

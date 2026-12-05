@@ -3,8 +3,8 @@ import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import NotFound from '../errors/NotFound'
 import { AppContext } from '../../App'
 import { useSnackbar } from 'notistack'
-import { Card, CardContent, Container, Grid, Box, Typography, Button, Dialog, DialogTitle, DialogActions, DialogContent, IconButton, DialogContentText, Stack, Tooltip, Skeleton, Avatar } from '@mui/material'
-import { LoadingButton } from '@mui/lab'
+import { Card, CardContent, Container, Grid2, Box, Typography, Button, Dialog, DialogTitle, DialogActions, DialogContent, IconButton, DialogContentText, Stack, Tooltip, Skeleton, Avatar } from '@mui/material'
+import LoadingButton from '@mui/material/Button'
 import ProfilePicture from '../../components/ProfilePicture'
 import BadgeRoundedIcon from '@mui/icons-material/BadgeRounded';
 import SecurityRoundedIcon from '@mui/icons-material/SecurityRounded';
@@ -73,8 +73,8 @@ export default function ProfileRoutes() {
         <ProfileContext.Provider value={{ activePage, setActivePage }}>
             <PageHeader icon={BadgeRoundedIcon} title="My Profile" />
             <Container maxWidth="xl">
-                <Grid container spacing={2} maxWidth={"xl"} mb={3}>
-                    <Grid item xs={12} md="4" lg="3">
+                <Grid2 container spacing={2} maxWidth={"xl"} mb={3}>
+                    <Grid2 size={{ xs: 12, md: 4, lg: 3 }}>
                         <Card sx={{ mt: "1rem", width: "100%" }}>
                             <CardContent>
                                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
@@ -99,8 +99,8 @@ export default function ProfileRoutes() {
                                 </Box>
                             </CardContent>
                         </Card>
-                    </Grid>
-                    <Grid item xs={12} md="8" lg="9">
+                    </Grid2>
+                    <Grid2 size={{ xs: 12, md: 8, lg: 9 }}>
                         <Card sx={{ mt: "1rem" }}>
                             <CardContent>
                                 <Box sx={{ alignItems: "center", overflowX: "auto", whiteSpace: "nowrap" }}>
@@ -115,8 +115,8 @@ export default function ProfileRoutes() {
                             <Route path="/security" element={<ViewSecurity />} />
                             <Route path="/edit" element={<EditProfile />} />
                         </Routes>
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
             </Container>
             <Dialog open={changePictureDialog} onClose={handleChangePictureDialogClose}>
                 <DialogTitle>Change Profile Picture</DialogTitle>

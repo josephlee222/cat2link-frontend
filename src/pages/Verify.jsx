@@ -3,8 +3,8 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import http from '../http'
 import { useSnackbar } from 'notistack'
 
-import { Card, CardContent, Container, Grid, Box, Button, TextField } from '@mui/material';
-import { LoadingButton } from '@mui/lab'
+import { Card, CardContent, Container, Grid2, Box, Button, TextField } from '@mui/material';
+import LoadingButton from '@mui/material/Button'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import PersonAddRoundedIcon from '@mui/icons-material/PersonAddRounded';
@@ -85,8 +85,8 @@ function Verify() {
         <>
             <PageHeader icon={PersonAddRoundedIcon} title="Activate Account" />
             <Container sx={{mt: "2rem"}}>
-                <Grid container spacing={2} justifyContent={"center"}>
-                    <Grid item xs={12} md={5}>
+                <Grid2 container spacing={2} justifyContent={"center"}>
+                    <Grid2 size={{ xs: 12, md: 5 }}>
                         <Card>
                             <CardContent>
                                 <CardTitle title="Enter new password" icon={<PasswordRoundedIcon />} />
@@ -130,8 +130,8 @@ function Verify() {
                                 </Box>
                             </CardContent>
                         </Card>
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
             </Container>
             
         </>

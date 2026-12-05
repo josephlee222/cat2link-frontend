@@ -1,6 +1,6 @@
 import { useEffect, useState, useContext } from 'react';
 import { Button, Dialog, DialogContent, DialogContentText, DialogTitle, DialogActions, Box, Typography, Divider, TextField } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton/LoadingButton';
+import LoadingButton from '@mui/material/Button';
 import { DataGrid, GridActionsCellItem } from '@mui/x-data-grid';
 import http from '../../../http';
 import DeleteIcon from '@mui/icons-material/Delete';

@@ -1,12 +1,12 @@
 import { useContext, useEffect, useState } from "react";
-import { Box, Card, CardContent, Grid, Typography, TextField } from "@mui/material";
+import { Box, Card, CardContent, Grid2, Typography, TextField } from "@mui/material";
 import { AppContext } from "../../App";
 import { ProfileContext } from "./ProfileRoutes";
 import CardTitle from "../../components/CardTitle";
 import { EditRounded, LockResetRounded } from "@mui/icons-material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { LoadingButton } from "@mui/lab";
+import LoadingButton from "@mui/material/Button";
 import { useSnackbar } from "notistack";
 import http from "../../http";
 import { useNavigate } from "react-router-dom";
@@ -79,8 +79,8 @@ export default function EditProfile() {
                     <CardTitle title="Edit Profile" icon={<EditRounded />} />
                     <Typography variant="body1" mt={"1rem"}>Edit basic profile information here.</Typography>
                     <Box component='form' sx={{ mt: "1rem" }}>
-                        <Grid container spacing={2}>
-                            <Grid item xs={12}>
+                        <Grid2 container spacing={2}>
+                            <Grid2 size={{ xs: 12 }}>
                                 <TextField
                                     fullWidth
                                     id="name"
@@ -91,8 +91,8 @@ export default function EditProfile() {
                                     error={editUserFormik.touched.name && Boolean(editUserFormik.errors.name)}
                                     helperText={editUserFormik.touched.name && editUserFormik.errors.name}
                                 />
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <TextField
                                     fullWidth
                                     id="phoneNumber"
@@ -103,8 +103,8 @@ export default function EditProfile() {
                                     error={editUserFormik.touched.phoneNumber && Boolean(editUserFormik.errors.phoneNumber)}
                                     helperText={editUserFormik.touched.phoneNumber && editUserFormik.errors.phoneNumber}
                                 />
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <TextField
                                     fullWidth
                                     id="birthdate"
@@ -117,8 +117,8 @@ export default function EditProfile() {
                                     error={editUserFormik.touched.birthdate && Boolean(editUserFormik.errors.birthdate)}
                                     helperText={editUserFormik.touched.birthdate && editUserFormik.errors.birthdate}
                                 />
-                            </Grid>
-                        </Grid>
+                            </Grid2>
+                        </Grid2>
                         <LoadingButton
                             fullWidth
                             variant="contained"
@@ -138,8 +138,8 @@ export default function EditProfile() {
                     <CardTitle title="Change Password" icon={<LockResetRounded />} />
                     <Typography variant="body1" mt={"1rem"}>Change your password here.</Typography>
                     <Box component='form' sx={{ mt: "1rem" }}>
-                        <Grid container spacing={2}>
-                            <Grid item xs={12}>
+                        <Grid2 container spacing={2}>
+                            <Grid2 size={{ xs: 12 }}>
                                 <TextField
                                     fullWidth
                                     id="password"
@@ -151,8 +151,8 @@ export default function EditProfile() {
                                     error={changePasswordFormik.touched.password && Boolean(changePasswordFormik.errors.password)}
                                     helperText={changePasswordFormik.touched.password && changePasswordFormik.errors.password}
                                 />
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <TextField
                                     fullWidth
                                     id="newPassword"
@@ -164,8 +164,8 @@ export default function EditProfile() {
                                     error={changePasswordFormik.touched.newPassword && Boolean(changePasswordFormik.errors.newPassword)}
                                     helperText={changePasswordFormik.touched.newPassword && changePasswordFormik.errors.newPassword}
                                 />
-                            </Grid>
-                            <Grid item xs={12} md={6}>
+                            </Grid2>
+                            <Grid2 size={{ xs: 12, md: 6 }}>
                                 <TextField
                                     fullWidth
                                     id="confirmPassword"
@@ -177,8 +177,8 @@ export default function EditProfile() {
                                     error={changePasswordFormik.touched.confirmPassword && Boolean(changePasswordFormik.errors.confirmPassword)}
                                     helperText={changePasswordFormik.touched.confirmPassword && changePasswordFormik.errors.confirmPassword}
                                 />
-                            </Grid>
-                        </Grid>
+                            </Grid2>
+                        </Grid2>
                         <LoadingButton
                             fullWidth
                             variant="contained"

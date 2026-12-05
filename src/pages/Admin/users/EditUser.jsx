@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
-import { Card, CardContent, Box, TextField, Grid, Typography, Skeleton, Stack, MenuItem, Button } from '@mui/material'
-import LoadingButton from '@mui/lab/LoadingButton';
+import { Card, CardContent, Box, TextField, Grid2, Typography, Skeleton, Stack, MenuItem, Button } from '@mui/material'
+import LoadingButton from '@mui/material/Button';
 import CardTitle from "../../../components/CardTitle";
 import { useSnackbar } from 'notistack'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -108,8 +108,8 @@ export default function EditUser() {
                         <CardContent>
                             <CardTitle title="Edit User Information" icon={<Edit />} />
                             <Box mt={3}>
-                                <Grid container spacing={2}>
-                                    <Grid item xs={12} md={6}>
+                                <Grid2 container spacing={2}>
+                                    <Grid2 size={{ xs: 12, md: 6 }}>
                                         <TextField
                                             fullWidth
                                             id="name"
@@ -120,8 +120,8 @@ export default function EditUser() {
                                             error={formik.touched.name && Boolean(formik.errors.name)}
                                             helperText={formik.touched.name && formik.errors.name}
                                         />
-                                    </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    </Grid2>
+                                    <Grid2 size={{ xs: 12, md: 6 }}>
                                         {/* Select for user group permissions */}
                                         <TextField
                                             select
@@ -139,8 +139,8 @@ export default function EditUser() {
                                             <MenuItem value="farmManager">Farm Manager</MenuItem> */}
                                             <MenuItem value="admin">Admin</MenuItem>
                                         </TextField>
-                                    </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    </Grid2>
+                                    <Grid2 size={{ xs: 12, md: 6 }}>
                                         <Button
                                             variant="secondary"
                                             color="primary"
@@ -153,8 +153,8 @@ export default function EditUser() {
                                         >
                                             Back
                                         </Button>
-                                    </Grid>
-                                    <Grid item xs={12} md={6}>
+                                    </Grid2>
+                                    <Grid2 size={{ xs: 12, md: 6 }}>
                                         <LoadingButton
                                             variant="contained"
                                             color="primary"
@@ -167,8 +167,8 @@ export default function EditUser() {
                                         >
                                             Save Changes
                                         </LoadingButton>
-                                    </Grid>
-                                </Grid>
+                                    </Grid2>
+                                </Grid2>
                             </Box>
                         </CardContent>
                     </Card>

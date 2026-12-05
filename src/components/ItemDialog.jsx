@@ -5,7 +5,7 @@ import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, Ed
 import UserInfoPopover from './UserInfoPopover';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
-import { LoadingButton } from '@mui/lab';
+import LoadingButton from '@mui/material/Button';
 import { enqueueSnackbar } from 'notistack';
 import { FilePond } from 'react-filepond';
 import { MuiMarkdown } from 'mui-markdown'

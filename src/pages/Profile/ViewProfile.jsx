@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Card, CardContent, Grid } from "@mui/material";
+import { Card, CardContent, Grid2 } from "@mui/material";
 
 import { ProfileContext } from "./ProfileRoutes";
 import CardTitle from "../../components/CardTitle";
@@ -44,14 +44,14 @@ export default function ViewProfile() {
             <Card sx={{ mt: "1rem" }}>
                 <CardContent>
                     <CardTitle title="Profile Information" icon={<PersonRounded />} />
-                    <Grid container mt=".5rem" spacing={2}>
-                        <Grid item xs={12} md={6}>
+                    <Grid2 container mt=".5rem" spacing={2}>
+                        <Grid2 size={{ xs: 12, md: 6 }}>
                             <InfoBox loading={!user} title="Name" value={user && user.name} />
-                        </Grid>
-                        <Grid item xs={12} md={6}>
+                        </Grid2>
+                        <Grid2 size={{ xs: 12, md: 6 }}>
                             <InfoBox loading={!user} title="Email Address" value={user && (user.email ? user.email : "Not Provided")} />
-                        </Grid>
-                    </Grid>
+                        </Grid2>
+                    </Grid2>
                 </CardContent>
             </Card>
         </>

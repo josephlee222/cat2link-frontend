@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Container, Button, Card, Grid, CardContent, Box, TextField } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
+import { Container, Button, Card, Grid2, CardContent, Box, TextField } from "@mui/material";
+import LoadingButton from "@mui/material/Button";
 import CardTitle from "../components/CardTitle";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -83,8 +83,8 @@ export default function Reset() {
         <>
             <PageHeader icon={LockResetRoundedIcon} title="Reset Password" />
             <Container sx={{mt: "2rem"}}>
-                <Grid container spacing={2} justifyContent={"center"}>
-                    <Grid item xs={12} md={5}>
+                <Grid2 container spacing={2} justifyContent={"center"}>
+                    <Grid2 size={{ xs: 12, md: 5 }}>
                         <Card>
                             <CardContent>
                                 <CardTitle title="Enter new password" icon={<PasswordRoundedIcon />} />
@@ -128,8 +128,8 @@ export default function Reset() {
                                 </Box>
                             </CardContent>
                         </Card>
-                    </Grid>
-                </Grid>
+                    </Grid2>
+                </Grid2>
             </Container>
             
         </>

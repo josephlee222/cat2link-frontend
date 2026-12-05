@@ -1,6 +1,6 @@
 import { useEffect, useState, useContext, useRef } from 'react';
 import { Button, Dialog, DialogContent, DialogContentText, DialogTitle, DialogActions, Box, Typography, Divider, AppBar, Toolbar, IconButton, Grid2, TextField, useMediaQuery, useTheme, MenuItem } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton/LoadingButton';
+import LoadingButton from '@mui/material/Button';
 import { DataGrid, GridActionsCellItem, GridToolbarExport } from '@mui/x-data-grid';
 
 import { useNavigate } from 'react-router-dom';

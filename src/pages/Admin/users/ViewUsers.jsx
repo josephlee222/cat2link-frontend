@@ -1,6 +1,6 @@
 import { useEffect, useState, useContext } from 'react';
 import { Button, Dialog, DialogContent, DialogContentText, DialogTitle, DialogActions, Box, Card, CardContent } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton/LoadingButton';
+import LoadingButton from '@mui/material/Button';
 import { DataGrid, GridActionsCellItem, GridToolbarExport } from '@mui/x-data-grid';
 
 import { useNavigate } from 'react-router-dom';
@@ -76,7 +76,7 @@ function ViewUsers() {
 
     const handleDeactivateUser = () => {
         setDeactivateLoading(true)
-        http.delete("/admin/users/" + deactivateUser.id).then((res) => {
+        http.delete("/admin/users/" + deactivateUser?.id).then((res) => {
             if (res.status === 200) {
                 setDeactivateLoading(false)
                 setDeactivateUserDialog(false)

@@ -3,7 +3,7 @@ import { Button, Container, Divider, Typography, Box, Card, TextField, Skeleton,
 import { WebRounded, ArrowForwardRounded, CategoryRounded, CheckRounded, CloseRounded, InfoRounded, NotificationAddRounded, NotificationsActiveRounded, NotificationsOffRounded, RefreshRounded } from '@mui/icons-material';
 import titleHelper from '../functions/helpers';
 import { useSnackbar } from "notistack";
-import { LoadingButton } from '@mui/lab';
+import LoadingButton from '@mui/material/Button';
 import CardTitle from '../components/CardTitle';
 import ItemDialog from '../components/ItemDialog';
 import http from '../http';
