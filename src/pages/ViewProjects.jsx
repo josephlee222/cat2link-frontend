@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, Container, Divider, Typography, Box, Card, TextField, Skeleton, CardContent, CardMedia, Chip, Stack, Grid2, useTheme, CardActions, Badge, Select, DialogContent, DialogContentText, DialogActions, Dialog, DialogTitle, Stepper, Step, StepLabel, MenuItem } from '@mui/material'
 import { WebRounded, ArrowForwardRounded, CategoryRounded, CheckRounded, CloseRounded, InfoRounded, NotificationAddRounded, NotificationsActiveRounded, NotificationsOffRounded, RefreshRounded } from '@mui/icons-material';
-import titleHelper from '../functions/helpers';
+import useTitle from '../functions/helpers';
 import { useSnackbar } from "notistack";
 import LoadingButton from '@mui/material/Button';
 import CardTitle from '../components/CardTitle';
@@ -14,9 +14,8 @@ import * as Yup from 'yup';
 export default function ViewProjects() {
     // Routes for admin pages. To add authenication so that only admins can access these pages, add a check for the user's role in the UserContext
     //const { setIsAdminPage } = useContext(UserContext);
-    titleHelper("Projects")
+    useTitle("Projects")
     const apiUrl = import.meta.env.VITE_API_URL;
-    const bucket_url = import.meta.env.VITE_BUCKET_URL
     const [projects, setProjects] = useState([])
     const [category, setCategory] = useState([])
     const [loading, setLoading] = useState(false)
@@ -47,7 +46,7 @@ export default function ViewProjects() {
                 await http.post("/subscriptions", { categoryIds: data.categoryIds }, { params: { email: data.email } })
                 setSubscribeLoading(false)
                 setSubscribeStep(2)
-            } catch (err) {
+            } catch {
                 enqueueSnackbar("Failed to subscribe to categories", { variant: "error" })
                 setSubscribeLoading(false)
             }
@@ -71,7 +70,7 @@ export default function ViewProjects() {
                 await http.get("/subscriptions/verify", { params: { email: data.email, token: data.code } })
                 setSubscribeLoading(false)
                 setSubscribeStep(3)
-            } catch (err) {
+            } catch {
                 enqueueSnackbar("Failed to verify subscription", { variant: "error" })
                 setSubscribeLoading(false)
             }
@@ -157,7 +156,7 @@ export default function ViewProjects() {
             subscribeFormik.setFieldValue("categoryIds", subCategories)
             setSubscribeLoading(false)
             setSubscribeStep(1)
-        } catch (err) {
+        } catch {
             enqueueSnackbar("Failed to load subscriptions", { variant: "error" })
             setSubscribeLoading(false)  
         }
@@ -167,6 +166,7 @@ export default function ViewProjects() {
     useEffect(() => {
         handleGetProjects()
         handleGetCategories()
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- handleGetCategories, handleGetProjects are recreated every render; run only when the listed values change
     }, [])
 
     return (
@@ -212,11 +212,11 @@ export default function ViewProjects() {
                                                     <Skeleton variant="text" width={"4rem"} height={32} animation="wave" />
                                                 </>
                                             )}
-                                            {!categoryLoading && category.map((cat, i) => (
-                                                <Badge badgeContent={cat.projects.length} color="primary">
+                                            {!categoryLoading && category.map((cat) => (
+                                                <Badge key={cat.id} badgeContent={cat.projects.length} color="primary">
                                                     <Button variant={
                                                         selectedCategory === cat.id ? "contained" : "outlined"
-                                                    } key={i} onClick={() => {
+                                                    } onClick={() => {
                                                         handleGetProjectsByCategory(cat.id)
                                                     }}>{cat.name}</Button>
                                                 </Badge>

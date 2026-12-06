@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardMedia, Container, Typography, Divider, Dialog, DialogContent, DialogActions, DialogTitle, Button, Grid2, Box, Tabs, Tab, Stack, ButtonBase } from '@mui/material';
+import { Card, CardContent, Container, Typography, Divider, Dialog, DialogContent, DialogActions, DialogTitle, Button, Grid2, Box, Tabs, Tab, Stack, ButtonBase } from '@mui/material';
 import CardTitle from '../components/CardTitle'
-import { Close, ContactPageRounded, InfoRounded, PersonRounded, WorkRounded, EmojiEventsRounded, WebRounded, BadgeRounded, FileDownloadOffRounded, ConstructionRounded } from '@mui/icons-material'
-import InfoBox from '../components/InfoBox'
-import titleHelper from '../functions/helpers'
+import { Close, ContactPageRounded, InfoRounded, PersonRounded, WorkRounded, EmojiEventsRounded, WebRounded, BadgeRounded, ConstructionRounded } from '@mui/icons-material'
+import useTitle from '../functions/helpers'
 import PageHeader from '../components/PageHeader'
 import { useTheme } from '@mui/material/styles';
 
@@ -12,13 +11,13 @@ function About() {
 
     const [open, setOpen] = useState(false);
     const [activePage, setActivePage] = useState(2);
-    titleHelper("About Me")
+    useTitle("About Me")
 
     const handleOpen = () => {
         setOpen(true);
     };
 
-    const handleClose = (e) => {
+    const handleClose = () => {
         setOpen(false);
     };
 
@@ -44,7 +43,7 @@ function About() {
                                 <CardTitle title="Brief Introduction" icon={<PersonRounded />} />
                                 <Typography variant="h4" mt={"1rem"} mb={"1rem"} fontWeight={700} sx={{ borderBottom: "3px dashed " + theme.palette.primary.main, width: "fit-content" }}>Joseph Lee</Typography>
                                 <Typography variant="body1">
-                                    Hello! I'm Joseph Lee, a computer and software enthusiast. I enjoy exploring new technologies and building projects that challenge my skills.
+                                    Hello! I&apos;m Joseph Lee, a computer and software enthusiast. I enjoy exploring new technologies and building projects that challenge my skills.
                                 </Typography>
                                 <Typography variant="body1" mt={"1rem"}>
                                     I am currently pursuing my studies in computer science as well as developing my skills in full-stack web development by working part-time and internships. I have also had the oppertunity to collaborate and lead in various development projects during my academic journey in Nanyang Polytechnic.
@@ -154,7 +153,7 @@ function About() {
             >
                 <DialogTitle>Secret Dialog</DialogTitle>
                 <DialogContent>
-                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/L9BRsMgYfW8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/L9BRsMgYfW8" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
                 </DialogContent>
                 <DialogActions>
                     <Button startIcon={<Close />} onClick={handleClose}>Close</Button>

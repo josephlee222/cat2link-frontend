@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Typography, Stack, Button, Menu, MenuItem, ListItemIcon, Divider, ListItemText } from '@mui/material';
+import { Stack, Button, Menu, MenuItem, ListItemIcon, Divider, ListItemText } from '@mui/material';
 
 import { useNavigate } from 'react-router-dom';
-import { SettingsRounded, AddRounded, InfoRounded, GroupRounded, PersonAddRounded, WebRounded, CategoryRounded, HomeRounded } from '@mui/icons-material';
+import { SettingsRounded, InfoRounded, GroupRounded, PersonAddRounded, WebRounded, CategoryRounded, HomeRounded } from '@mui/icons-material';
 
-export default function StaffMenu(props) {
+export default function StaffMenu() {
     const navigate = useNavigate()
     const [isProjectsMenuOpen, setIsProjectsMenuOpen] = useState(false)
     const [isSettingsMenuOpen, setIsSettingsMenuOpen] = useState(false)
@@ -50,7 +50,7 @@ export default function StaffMenu(props) {
     }
 
     useEffect(() => {
-        const handleKeyDown = (event) => {
+        const handleKeyDown = () => {
             // if (event.shiftKey) {
             //     switch (event.key) {
             //         case "F":

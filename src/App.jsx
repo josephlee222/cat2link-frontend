@@ -1,11 +1,10 @@
 // Navbar and footer should be added here
 
-import { useState, createContext, useEffect, lazy, Suspense } from 'react';
+import { useState, createContext, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import UserRoutes from './pages/UserRoutes';
 import Navbar from './components/Navbar';
-import http from './http';
-import { useSnackbar } from 'notistack';
+import {  } from 'notistack';
 import { Home } from '@mui/icons-material';
 import Footer from './components/Footer';
 import { Box } from '@mui/material';
@@ -17,7 +16,6 @@ const AdminRoutes = lazy(() => import('./pages/Admin/AdminRoutes'));
 export const AppContext = createContext(null);
 function App() {
     const location = useLocation();
-    const [user, setUser] = useState(null);
     const [userRoles, setUserRoles] = useState([]);
     const [notifications, setNotifications] = useState([]);
     const [currentNotification, setCurrentNotification] = useState(null);
@@ -27,7 +25,6 @@ function App() {
     const [title, setTitle] = useState(document.title);
     const [icon, setIcon] = useState(() => Home);
     const [token, setToken] = useState(null);
-    const { enqueueSnackbar } = useSnackbar();
 
     return (
         <AuthProvider>

@@ -1,10 +1,9 @@
 import { useContext, useEffect, createContext, useState } from 'react'
 import { Route, Routes, useNavigate } from 'react-router-dom'
 import NotFound from '../../errors/NotFound'
-import Test from '../../Test'
 import { LayoutContext } from '../AdminRoutes'
-import { useSnackbar } from 'notistack'
-import { Box, Tabs, Tab, useTheme } from '@mui/material'
+import {  } from 'notistack'
+import { Box, Tabs, Tab } from '@mui/material'
 import PersonAddIcon from '@mui/icons-material/PersonAddRounded';
 import { List } from '@mui/icons-material'
 import ViewUsers from './ViewUsers'
@@ -17,12 +16,10 @@ export default function AdminUsersRoutes() {
     const [activePage, setActivePage] = useState(null);
     const { setContainerWidth } = useContext(LayoutContext);
     const navigate = useNavigate();
-    const theme = useTheme();
-    const { enqueueSnackbar } = useSnackbar();
 
     useEffect(() => {
         setContainerWidth("xl")
-    }, [])
+    }, [setContainerWidth])
 
     const handleTabChange = (event, newValue) => {
         setActivePage(newValue);
@@ -72,7 +69,6 @@ export default function AdminUsersRoutes() {
                     <Route path="/create" element={<CreateUser />} />
                     <Route path="/broadcast" element={<BroadcastNotification />} />
                     <Route path="/edit/:id" element={<EditUser />} />
-                    <Route path="/test" element={<Test />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </CategoryContext.Provider>

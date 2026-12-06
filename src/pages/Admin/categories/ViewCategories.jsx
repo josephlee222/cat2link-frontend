@@ -6,7 +6,7 @@ import http from '../../../http';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CloseIcon from '@mui/icons-material/Close';
 import { AddRounded, RefreshRounded, EditRounded } from '@mui/icons-material';
-import titleHelper from '../../../functions/helpers';
+import useTitle from '../../../functions/helpers';
 import { enqueueSnackbar } from 'notistack';
 import { CategoryContext } from './CategoryRoutes';
 import { useFormik } from 'formik';
@@ -25,7 +25,7 @@ function ViewCategories() {
     const [editItem, setEditItem] = useState(null)
     const [deleteItem, setDeleteItem] = useState(null)
     const { setActivePage } = useContext(CategoryContext)
-    titleHelper("Manage Categories")
+    useTitle("Manage Categories")
 
     const columns = [
         { field: 'name', headerName: 'Category Name', width: 200, flex: 1 },
@@ -33,6 +33,7 @@ function ViewCategories() {
         {
             field: 'actions', headerName: "Actions", type: 'actions', width: 80, getActions: (params) => [
                 <GridActionsCellItem
+                    key="Edit Category"
                     icon={<EditRounded />}
                     label="Edit Category"
                     onClick={() => {
@@ -40,6 +41,7 @@ function ViewCategories() {
                     }}
                 />,
                 <GridActionsCellItem
+                    key="Delete Category"
                     icon={<DeleteIcon />}
                     label="Delete Category"
                     onClick={() => {
@@ -61,13 +63,13 @@ function ViewCategories() {
         onSubmit: async (values) => {
             setCreateLoading(true)
             try {
-                const res = await http.post("/admin/categories/", values)
+                await http.post("/admin/categories/", values)
                 enqueueSnackbar("Category created successfully", { variant: "success" })
                 setCreateLoading(false)
                 createItemFormik.resetForm()
                 handleNewClose()
                 handleGetCategories()
-            } catch (err) {
+            } catch {
                 enqueueSnackbar("Failed to create category", { variant: "error" })
                 setCreateLoading(false)
             }
@@ -84,13 +86,13 @@ function ViewCategories() {
         onSubmit: async (values) => {
             setEditLoading(true)
             try {
-                const res = await http.put("/admin/categories/" + editItem.id, values)
+                await http.put("/admin/categories/" + editItem.id, values)
                 enqueueSnackbar("Category updated successfully", { variant: "success" })
                 setEditLoading(false)
                 editItemFormik.resetForm()
                 handleEditClose()
                 handleGetCategories()
-            } catch (err) {
+            } catch {
                 enqueueSnackbar("Failed to update category", { variant: "error" })
                 setEditLoading(false)
             }
@@ -125,10 +127,6 @@ function ViewCategories() {
         setCreateDialogOpen(true)
     }
 
-    const handleOnDelete = () => {
-        handleGetCategories()
-    }
-
     const handleDeleteItem = async () => {
         setDeleteLoading(true)
         try {
@@ -137,7 +135,7 @@ function ViewCategories() {
             setDeleteLoading(false)
             handleDeleteItemClose()
             handleGetCategories()
-        } catch (err) {
+        } catch {
             enqueueSnackbar("Failed to delete category", { variant: "error" })
             setDeleteLoading(false)
         }
@@ -161,7 +159,7 @@ function ViewCategories() {
     useEffect(() => {
         handleGetCategories()
         setActivePage(0)
-    }, [])
+    }, [setActivePage])
 
     return (
         <>

@@ -12,7 +12,7 @@ export default function CategoryRoutes() {
 
     useEffect(() => {
         setContainerWidth("xl")
-    }, [])
+    }, [setContainerWidth])
 
     return (
         <>

@@ -5,7 +5,7 @@ import { AppContext } from '../App';
 
 export default function PageHeader(props) {
     const theme = useTheme();
-    const {setIcon, setTitle} = useContext(AppContext)
+    const { setTitle } = useContext(AppContext)
     setTitle(props.navTitle ? props.navTitle : props.title)
 
     return (

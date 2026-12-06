@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Container, Button, Card, Grid2, CardContent, Box, TextField } from "@mui/material";
 import CardTitle from "../components/CardTitle";
@@ -10,17 +10,16 @@ import KeyRoundedIcon from '@mui/icons-material/KeyRounded';
 import PasswordRoundedIcon from '@mui/icons-material/PasswordRounded';
 import GoogleIcon from '@mui/icons-material/Google';
 import http from "../http";
-import { AppContext } from "../App";
+import {  } from "../App";
 import LoadingButton from "@mui/material/Button";
 import PageHeader from "../components/PageHeader";
 
-import titleHelper from "../functions/helpers";
+import useTitle from "../functions/helpers";
 
 export default function Register() {
-    titleHelper("Register")
+    useTitle("Register")
     const [loading, setLoading] = useState(false);
     const { enqueueSnackbar } = useSnackbar();
-    const { setUser, setNotifications, setConnection } = useContext(AppContext);
     const navigate = useNavigate();
 
     const formik = useFormik({

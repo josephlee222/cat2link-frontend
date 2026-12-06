@@ -11,18 +11,11 @@ import DeleteIcon from '@mui/icons-material/Delete';
 
 import CloseIcon from '@mui/icons-material/Close';
 import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
 import { CategoryContext } from './AdminUsersRoutes';
 import CardTitle from '../../../components/CardTitle';
 import { Person } from '@mui/icons-material';
-import titleHelper from '../../../functions/helpers';
+import useTitle from '../../../functions/helpers';
 import { enqueueSnackbar } from 'notistack';
-
-function getChipProps(params) {
-    return {
-        label: params.value,
-    };
-}
 
 function ViewUsers() {
     const [users, setUsers] = useState([])
@@ -32,7 +25,7 @@ function ViewUsers() {
     const [deactivateUser, setDeactivateUser] = useState(null)
     const navigate = useNavigate()
     const { setActivePage } = useContext(CategoryContext);
-    titleHelper("View Users")
+    useTitle("View Users")
 
     const columns = [
         { field: 'id', headerName: 'User ID', width: 100 },
@@ -43,6 +36,7 @@ function ViewUsers() {
         {
             field: 'actions', type: 'actions', width: 120, getActions: (params) => [
                 <GridActionsCellItem
+                    key="Edit User"
                     icon={<EditIcon />}
                     label="Edit User"
                     onClick={() => {
@@ -50,6 +44,7 @@ function ViewUsers() {
                     }}
                 />,
                 <GridActionsCellItem
+                    key="Delete User"
                     icon={<DeleteIcon />}
                     label="Delete User"
                     onClick={() => {
@@ -58,6 +53,7 @@ function ViewUsers() {
                     }}
                 />,
                 <GridActionsCellItem
+                    key="Send E-mail"
                     icon={<EmailIcon />}
                     label="Send E-mail"
                     href={"mailto:" + params.row.email}
@@ -83,7 +79,7 @@ function ViewUsers() {
                 enqueueSnackbar("User deleted successfully", { variant: "success" });
                 handleGetUsers()
             }
-        }).catch((err) => {
+        }).catch(() => {
             enqueueSnackbar("Failed to delete user", { variant: "error" })
             setDeactivateLoading(false)
         })
@@ -94,7 +90,7 @@ function ViewUsers() {
             const res = await http.get("/admin/users/")
             setUsers(res.data.users)
             setLoading(false)
-        } catch (err) {
+        } catch {
             enqueueSnackbar("Failed to load users", { variant: "error" })
         }
     }
@@ -108,9 +104,8 @@ function ViewUsers() {
     useEffect(() => {
         setActivePage(0);
         handleGetUsers()
-    }, [])
+    }, [setActivePage])
 
-    titleHelper("View Users")
     return (
         <>
             <Box sx={{ marginY: "1rem" }}>

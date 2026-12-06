@@ -5,7 +5,7 @@ import LoginIcon from '@mui/icons-material/LoginRounded';
 import { AppContext } from "../App";
 import NavbarProfile from "./NavbarProfile";
 
-import { WebRounded, DashboardRounded, ForestRounded, LogoutRounded, MenuRounded, PersonRounded, SettingsRounded, TerminalRounded, CategoryRounded, HomeRounded } from "@mui/icons-material";
+import { WebRounded, DashboardRounded, LogoutRounded, MenuRounded, PersonRounded, TerminalRounded, CategoryRounded, HomeRounded } from "@mui/icons-material";
 import StaffMenu from "./StaffMenu";
 import { useAuth } from "../functions/AuthProvider";
 

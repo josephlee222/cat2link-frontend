@@ -2,7 +2,6 @@ import { useContext, useEffect, createContext, useState } from 'react'
 import { useAuth } from '../../functions/AuthProvider'
 import { Route, Routes, useNavigate } from 'react-router-dom'
 import NotFound from '../errors/NotFound'
-import Test from '../Test'
 import { AppContext } from '../../App'
 import { useSnackbar } from 'notistack'
 import { Container } from '@mui/material'
@@ -23,13 +22,15 @@ export default function AdminRoutes() {
 
     useEffect(() => {
         setAdminPage(true)
-        if (!loading) {
-            if (!user || user.role !== "admin") {
-                enqueueSnackbar("You must be an admin to view this page", { variant: "error" });
-                navigate("/");
-            }
+    }, [setAdminPage])
+
+    // Wait for the login refresh to finish, then send non-admins away.
+    useEffect(() => {
+        if (!loading && (!user || user.role !== "admin")) {
+            enqueueSnackbar("You must be an admin to view this page", { variant: "error" });
+            navigate("/");
         }
-    }, [])
+    }, [loading, user, enqueueSnackbar, navigate])
 
     return (
         <>
@@ -39,7 +40,6 @@ export default function AdminRoutes() {
                         <Route path="*" element={<NotFound />} />
                         <Route path="/" element={<AdminHome />} />
                         <Route path="/projects/*" element={<ProjectRoutes />} />
-                        <Route path="/test" element={<Test />} />
                         <Route path="/users/*" element={<AdminUsersRoutes />} />
                         <Route path="/categories/*" element={<CategoryRoutes />} />
                     </Routes>
