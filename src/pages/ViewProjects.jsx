@@ -256,6 +256,10 @@ export default function ViewProjects() {
                                                     title="Background"
                                                     objectFit="contain"
                                                     component={"img"}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    width={400}
+                                                    height={200}
                                                     onError={(e) => { e.target.src = "/unknown.png" }}
                                                 />
                                                 <CardContent>
