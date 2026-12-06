@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar, ToggleButtonGroup, ToggleButton, ButtonBase } from '@mui/material';
 import { useNavigate, Link } from 'react-router-dom';
 import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded, VisibilityRounded, OpenInNewRounded } from '@mui/icons-material';
@@ -7,10 +7,11 @@ import { useFormik } from 'formik';
 import * as Yup from "yup";
 import LoadingButton from '@mui/material/Button';
 import { enqueueSnackbar } from 'notistack';
-import { FilePond } from 'react-filepond';
-import { MuiMarkdown } from 'mui-markdown'
-import { MarkdownViewer } from './MarkdownViewer';
 import http from '../http'
+
+// Heavy dependencies are loaded only when the dialog actually renders them.
+const MarkdownViewer = lazy(() => import('./MarkdownViewer').then((m) => ({ default: m.MarkdownViewer })));
+const FilePondUploader = lazy(() => import('./FilePondUploader'));
 
 export default function ItemDialog(props) {
     const [project, setProject] = useState(null)
@@ -391,7 +392,9 @@ export default function ItemDialog(props) {
                                                             </Typography>
                                                             <Divider sx={{ mt: "0.5rem" }} />
                                                             <Box mt={2}>
-                                                                <MarkdownViewer content={editFormik.values.description} />
+                                                                <Suspense fallback={<CircularProgress size={24} />}>
+                                                                    <MarkdownViewer content={editFormik.values.description} />
+                                                                </Suspense>
                                                             </Box>
                                                         </CardContent>
                                                     </Card>
@@ -432,7 +435,9 @@ export default function ItemDialog(props) {
                                         )}
                                         {!editMode && (
                                             <Box sx={{ whiteSpace: "pre-wrap", mt: ".5rem" }}>
-                                                <MarkdownViewer content={project.description} />
+                                                <Suspense fallback={<CircularProgress size={24} />}>
+                                                    <MarkdownViewer content={project.description} />
+                                                </Suspense>
                                             </Box>
                                         )}
                                     </Box>
@@ -522,42 +527,44 @@ export default function ItemDialog(props) {
                                             </Grid2>
                                         )}
                                         {!props.guestMode && (
-                                            <FilePond
-                                                ref={filepondRef}
-                                                files={newItemFiles}
-                                                allowMultiple={true}
-                                                maxFiles={20}
-                                                onupdatefiles={(fileItems) => {
-                                                    setNewItemFiles(fileItems.map((fileItem) => fileItem.file));
-                                                }}
-                                                onprocessfiles={(error, file) => {
-                                                    if (error) {
-                                                        enqueueSnackbar("Failed to upload attachments", { variant: "error" })
-                                                    } else {
-                                                        handleGetAttachments(props.itemId)
-                                                        setNewItemFiles([])
-                                                        enqueueSnackbar("Attachments uploaded", { variant: "success" })
-                                                    }
-                                                }}
-                                                credits={false}
-                                                instantUpload={true}
-                                                allowRevert={false}
-                                                allowProcess={true}
-                                                allowReplace={false}
-                                                allowReorder={true}
-                                                maxParallelUploads={3}
-                                                acceptedFileTypes={['image/*']}
-                                                imagePreviewMaxHeight={200}
-                                                server={{
-                                                    url: filepondUrl,
-                                                    process: {
-                                                        method: 'POST',
-                                                        headers: {
-                                                            Authorization: filepondToken
+                                            <Suspense fallback={<CircularProgress size={24} />}>
+                                                <FilePondUploader
+                                                    ref={filepondRef}
+                                                    files={newItemFiles}
+                                                    allowMultiple={true}
+                                                    maxFiles={20}
+                                                    onupdatefiles={(fileItems) => {
+                                                        setNewItemFiles(fileItems.map((fileItem) => fileItem.file));
+                                                    }}
+                                                    onprocessfiles={(error, file) => {
+                                                        if (error) {
+                                                            enqueueSnackbar("Failed to upload attachments", { variant: "error" })
+                                                        } else {
+                                                            handleGetAttachments(props.itemId)
+                                                            setNewItemFiles([])
+                                                            enqueueSnackbar("Attachments uploaded", { variant: "success" })
+                                                        }
+                                                    }}
+                                                    credits={false}
+                                                    instantUpload={true}
+                                                    allowRevert={false}
+                                                    allowProcess={true}
+                                                    allowReplace={false}
+                                                    allowReorder={true}
+                                                    maxParallelUploads={3}
+                                                    acceptedFileTypes={['image/*']}
+                                                    imagePreviewMaxHeight={200}
+                                                    server={{
+                                                        url: filepondUrl,
+                                                        process: {
+                                                            method: 'POST',
+                                                            headers: {
+                                                                Authorization: filepondToken
+                                                            },
                                                         },
-                                                    },
-                                                }}
-                                            ></FilePond>
+                                                    }}
+                                                />
+                                            </Suspense>
                                         )}
                                     </Box>
                                 </Grid2>
