@@ -1,17 +1,19 @@
-import { useContext, useEffect } from 'react'
+import { lazy, useContext, useEffect } from 'react'
 import { Route, Routes, Navigate } from 'react-router-dom'
-import NotFound from './errors/NotFound'
-import Home from './Home'
-import Login from './Login'
-import Register from './Register'
-import Verify from './Verify'
-import Reset from './Reset'
-import Test from './Test'
-import ProfileRoutes from './Profile/ProfileRoutes'
 import { AppContext } from '../App'
-import About from './About'
-import ViewProjects from './ViewProjects'
 import { useAuth } from "../functions/AuthProvider";
+
+// Each page is its own chunk; the Suspense boundary in App.jsx shows the loader.
+const NotFound = lazy(() => import('./errors/NotFound'))
+const Home = lazy(() => import('./Home'))
+const Login = lazy(() => import('./Login'))
+const Register = lazy(() => import('./Register'))
+const Verify = lazy(() => import('./Verify'))
+const Reset = lazy(() => import('./Reset'))
+const Test = lazy(() => import('./Test'))
+const ProfileRoutes = lazy(() => import('./Profile/ProfileRoutes'))
+const About = lazy(() => import('./About'))
+const ViewProjects = lazy(() => import('./ViewProjects'))
 
 
 function UserRoutes() {
