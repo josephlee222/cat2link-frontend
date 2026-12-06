@@ -9,9 +9,32 @@
   <meta name="description" content="Welcome to my personal portfolio!" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
     rel="stylesheet">
   <title>Cat2.Link</title>
+  <style>
+    .page-spinner {
+      width: 24px;
+      height: 24px;
+      box-sizing: border-box;
+      border: 3px solid #CFD8DC;
+      border-top-color: #455A64;
+      border-radius: 50%;
+      animation: page-spin 0.8s linear infinite;
+    }
+
+    @keyframes page-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-spinner {
+        animation-duration: 2.4s;
+      }
+    }
+  </style>
 </head>
 
 <body style="margin: 0;">
@@ -19,7 +42,7 @@
     <div
       style="height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; font-family: nunito; flex-direction: column;">
       <img src="/icon.png" height="100px" style="margin-top: 2rem; margin-bottom: 1rem;" />
-      <img src="/loading.gif" height="24px" />
+      <div class="page-spinner" role="status" aria-label="Loading"></div>
       <h3>Cat2.Link - Personal Portfolio</h3>
     </div>
   </div>

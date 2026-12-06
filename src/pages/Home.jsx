@@ -69,7 +69,7 @@ function Home() {
 
                         </Box>
                         <Box>
-                            <img src="/icon-512-maskable.png" alt="Hero" style={{ width: "100%", maxWidth: "300px", borderRadius: "15%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)" }} />
+                            <img src="/hero-300.webp" srcSet="/hero-300.webp 1x, /hero-600.webp 2x" alt="Hero" width="300" height="300" fetchPriority="high" style={{ width: "100%", height: "auto", maxWidth: "300px", borderRadius: "15%", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)" }} />
                         </Box>
                     </Box>
                 </Container>
@@ -114,6 +114,10 @@ function Home() {
                                         image={item.thumbnail_media_url ? apiUrl + "/projects/" + item.id + "/thumbnail" : "/unknown.png"}
                                         title="Background"
                                         component={"img"}
+                                        loading="lazy"
+                                        decoding="async"
+                                        width={400}
+                                        height={200}
                                     />
                                     <CardContent>
                                         <Typography gutterBottom variant="h6" fontWeight={700}>

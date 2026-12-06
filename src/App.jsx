@@ -58,7 +58,7 @@ function App() {
                             <div
                                 style={{height: "100vh", width: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "nunito", flexDirection: "column"}}>
                                 <img src="/icon.png" height="100px" style={{marginTop: "2rem", marginBottom: "1rem"}} />
-                                <img src="/loading.gif" height="24px" />
+                                <div className="page-spinner" role="status" aria-label="Loading" />
                                 <h3>Cat2.Link - Personal Portfolio</h3>
                             </div>
                         }>

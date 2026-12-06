@@ -36,7 +36,7 @@ function About() {
             <Container maxWidth="xl" sx={{ mt: "1rem" }}>
                 <Grid2 container spacing={2}>
                     <Grid2 size={{ xs: 12, md: 3 }}>
-                        <img src="/profile.webp" alt="About" width="100%" style={{ borderRadius: "8px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
+                        <img src="/profile-600.webp" srcSet="/profile-600.webp 600w, /profile-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 100vw" alt="About" width="600" height="799" style={{ width: "100%", height: "auto",  borderRadius: "8px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }} />
                     </Grid2>
                     <Grid2 size={{ xs: 12, md: 9 }}>
                         <Card variant="outlined">
