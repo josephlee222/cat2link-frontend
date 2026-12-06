@@ -11,7 +11,6 @@ import { CategoryContext } from './AdminUsersRoutes';
 import ProfilePicture from '../../../components/ProfilePicture';
 import titleHelper from '../../../functions/helpers';
 import http from '../../../http';
-import moment from 'moment';
 import { useAuth } from '../../../functions/AuthProvider';
 
 export default function EditUser() {

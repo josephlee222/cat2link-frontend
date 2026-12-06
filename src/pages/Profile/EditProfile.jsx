@@ -10,8 +10,7 @@ import LoadingButton from "@mui/material/Button";
 import { useSnackbar } from "notistack";
 import http from "../../http";
 import { useNavigate } from "react-router-dom";
-import moment from "moment";
-import titleHelper from "../../functions/helpers";
+import titleHelper, { toDateInputValue } from "../../functions/helpers";
 import { useAuth } from "../../functions/AuthProvider";
 
 export default function EditProfile() {
@@ -31,7 +30,7 @@ export default function EditProfile() {
         if (user) {
             editUserFormik.setFieldValue("name", user.name ? user.name : "");
             editUserFormik.setFieldValue("phoneNumber", user.phone_number ? user.phone_number : "");
-            editUserFormik.setFieldValue("birthdate", user.birthdate ? moment(user.birthdate).format("YYYY-MM-DD") : "");
+            editUserFormik.setFieldValue("birthdate", user.birthdate ? toDateInputValue(user.birthdate) : "");
         }
     }, [user])
 

@@ -37,14 +37,13 @@ export default defineConfig({
         // chunks (and the libraries only they use) are left out so installing the
         // service worker doesn't download ~700 kB most visitors never need; they're
         // cached at runtime instead the first time they load.
-        globPatterns: ['**/*.{js,css,html}', 'icon*.png', 'icon.ico', 'unknown.png'],
+        globPatterns: ['**/*.{js,css,html}', 'icon*.png', 'icon.ico', 'unknown.png', 'fonts/nunito-latin.woff2'],
         globIgnores: [
           '**/AdminRoutes-*.js',
           '**/ProfileRoutes-*.js',
           '**/Test-*.js',
           '**/FilePondUploader-*.js',
           '**/filepond-*.{js,css}',
-          '**/moment-*.js',
         ],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
@@ -77,17 +76,14 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com',
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'google-fonts-css' },
-          },
-          {
-            urlPattern: ({ url }) => url.origin === 'https://fonts.gstatic.com',
+            // Self-hosted font files (public/fonts). The latin one is precached above;
+            // this catches latin-ext the first time a page needs it.
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith('/fonts/'),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'google-fonts',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
+              cacheName: 'fonts',
+              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [200] },
             },
           },
         ],
