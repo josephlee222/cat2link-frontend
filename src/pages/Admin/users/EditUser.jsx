@@ -9,9 +9,9 @@ import { useFormik } from 'formik';
 import { ArrowBackRounded, Edit, InfoRounded, SaveRounded } from '@mui/icons-material';
 import { CategoryContext } from './AdminUsersRoutes';
 import ProfilePicture from '../../../components/ProfilePicture';
-import titleHelper from '../../../functions/helpers';
+import useTitle from '../../../functions/helpers';
 import http from '../../../http';
-import { useAuth } from '../../../functions/AuthProvider';
+import {  } from '../../../functions/AuthProvider';
 
 export default function EditUser() {
     const [loading, setLoading] = useState(true);
@@ -21,15 +21,7 @@ export default function EditUser() {
     const { setActivePage } = useContext(CategoryContext);
     const { id: userId } = useParams();
     const [user, setUser] = useState(null);
-    const { user: currentUser, setUser: setCurrentUser } = useAuth();
-    titleHelper("Edit User")
-
-    function handleLogout() {
-        localStorage.removeItem("token")
-        setCurrentUser(null)
-        enqueueSnackbar("You need to login again because your permissions has changed", { variant: "warning" })
-        navigate("/")
-    }
+    useTitle("Edit User")
 
     const handleGetUser = async () => {
         try {
@@ -42,7 +34,7 @@ export default function EditUser() {
                 role: data.role
             })
             setLoading(false)
-        } catch (err) {
+        } catch {
             enqueueSnackbar("Failed to load users", { variant: "error" })
         }
     }
@@ -76,7 +68,8 @@ export default function EditUser() {
     useEffect(() => {
         setActivePage(0);
         handleGetUser();
-    }, [])
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- handleGetUser is recreated every render; run only when the listed values change
+    }, [setActivePage])
 
     return (
         <>

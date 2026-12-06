@@ -12,7 +12,7 @@ export default function ProjectRoutes() {
 
     useEffect(() => {
         setContainerWidth("xl")
-    }, [])
+    }, [setContainerWidth])
 
     return (
         <>

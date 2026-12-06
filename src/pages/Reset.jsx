@@ -11,11 +11,11 @@ import LockResetRoundedIcon from '@mui/icons-material/LockResetRounded';
 import http from "../http";
 
 import PageHeader from "../components/PageHeader";
-import titleHelper from "../functions/helpers";
+import useTitle from "../functions/helpers";
 
 
 export default function Reset() {
-    titleHelper("Reset Password")
+    useTitle("Reset Password")
     const [searchParams] = useSearchParams()
     const token = searchParams.get("t")
     const [loading, setLoading] = useState(true);
@@ -33,16 +33,16 @@ export default function Reset() {
                     navigate("/login")
                 }
             }).catch((err) => {
-                enqueueSnackbar("Failed to reset password! " + err.response.data.error, { variant: "error" })
+                enqueueSnackbar("Failed to reset password! " + (err.response?.data?.error ?? ""), { variant: "error" })
                 navigate("/login")
-            }) 
-
-            setLoading(false);
+            }).finally(() => {
+                setLoading(false);
+            })
         } else {
             enqueueSnackbar("No token found!", { variant: "error" })
             navigate("/login")
         }
-    }, [])
+    }, [token, enqueueSnackbar, navigate])
 
     const formik = useFormik({
         initialValues: {

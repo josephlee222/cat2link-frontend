@@ -1,7 +1,7 @@
-import { useContext, useEffect, useState, createContext } from 'react'
+import { useEffect, useState, createContext } from 'react'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import NotFound from '../errors/NotFound'
-import { AppContext } from '../../App'
+import {  } from '../../App'
 import { useSnackbar } from 'notistack'
 import { Card, CardContent, Container, Grid2, Box, Typography, Button, Dialog, DialogTitle, DialogActions, DialogContent, IconButton, DialogContentText, Stack, Tooltip, Skeleton, Avatar } from '@mui/material'
 import LoadingButton from '@mui/material/Button'
@@ -23,8 +23,7 @@ import EditProfile from './EditProfile'
 export const ProfileContext = createContext(null);
 
 export default function ProfileRoutes() {
-    const { setAdminPage } = useContext(AppContext);
-    const { user, setUser } = useAuth();
+    const { user, setUser, loading } = useAuth();
     const { enqueueSnackbar } = useSnackbar();
     const [activePage, setActivePage] = useState(null);
     const navigate = useNavigate();
@@ -61,13 +60,13 @@ export default function ProfileRoutes() {
         })
     }
 
+    // Wait for the login refresh to finish before deciding the visitor is logged out.
     useEffect(() => {
-        if (!user) {
+        if (!loading && !user) {
             enqueueSnackbar("You must be logged in to view this page", { variant: "error" });
             navigate("/login");
         }
-
-    }, [])
+    }, [loading, user, enqueueSnackbar, navigate])
 
     return (
         <ProfileContext.Provider value={{ activePage, setActivePage }}>
@@ -125,7 +124,7 @@ export default function ProfileRoutes() {
                         <DialogContentText>
                             You are currently using a {user ? user.profilePictureType === "gravatar" ? "Gravatar" : "local" : "unknown"} profile picture.
                             <br /><br />
-                            To set a new profile picture from your computer, click on the "Upload Image" button below. Switching to Gravatar is currently unavailable.
+                            To set a new profile picture from your computer, click on the &quot;Upload Image&quot; button below. Switching to Gravatar is currently unavailable.
                             <br /><br />
                             For information on how to set a profile picture on Gravatar, please visit <a href="https://en.gravatar.com/support/">https://en.gravatar.com/support/</a>.
                         </DialogContentText>

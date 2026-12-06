@@ -10,7 +10,6 @@ const Login = lazy(() => import('./Login'))
 const Register = lazy(() => import('./Register'))
 const Verify = lazy(() => import('./Verify'))
 const Reset = lazy(() => import('./Reset'))
-const Test = lazy(() => import('./Test'))
 const ProfileRoutes = lazy(() => import('./Profile/ProfileRoutes'))
 const About = lazy(() => import('./About'))
 const ViewProjects = lazy(() => import('./ViewProjects'))
@@ -23,7 +22,7 @@ function UserRoutes() {
 
     useEffect(() => {
         setAdminPage(false)
-    }, [])
+    }, [setAdminPage])
 
     return (
         <Routes>
@@ -33,7 +32,6 @@ function UserRoutes() {
             <Route path="/register" element={!user ? <Register /> : <Navigate to={"/"} />} />
             <Route path="/verify" element={<Verify />} />
             <Route path="/reset" element={<Reset />} />
-            <Route path="/test" element={<Test />} />
             <Route path="/profile/*" element={<ProfileRoutes />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<ViewProjects />} />

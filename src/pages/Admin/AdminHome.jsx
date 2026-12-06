@@ -3,24 +3,18 @@ import { Link } from 'react-router-dom'
 import { AppContext } from '../../App'
 import { Card, CardContent, Grid2, Typography, ButtonBase, Stack, Box } from '@mui/material'
 import { makeStyles } from '@mui/styles'
-import { AppsRounded, AddRounded, FlagRounded, PeopleRounded, CategoryRounded, WebRounded } from '@mui/icons-material'
+import { AppsRounded, AddRounded, PeopleRounded, CategoryRounded, WebRounded } from '@mui/icons-material'
 import CardTitle from '../../components/CardTitle'
-import titleHelper from '../../functions/helpers';
+import useTitle from '../../functions/helpers';
 import { LayoutContext } from './AdminRoutes'
-import { GridToolbarExport } from '@mui/x-data-grid'
+import {  } from '@mui/x-data-grid'
 
 export default function AdminHome() {
     //Routes for admin pages. To add authenication so that only admins can access these pages, add a check for the user's role in the UserContext
     const { setAdminPage } = useContext(AppContext);
     const { setContainerWidth } = useContext(LayoutContext);
 
-    const customToolbar = () => {
-        return (
-            <GridToolbarExport />
-        );
-    }
-
-    const useStyles = makeStyles(theme => ({
+    const useStyles = makeStyles(() => ({
         outerDiv: {
             '&:hover': {
                 "& $divIcon": {
@@ -44,11 +38,11 @@ export default function AdminHome() {
     useEffect(() => {
         setContainerWidth("xl")
         setAdminPage(true)
-    }, [])
+    }, [setAdminPage, setContainerWidth])
 
 
 
-    titleHelper("Admin Home")
+    useTitle("Admin Home")
 
     return (
         <>

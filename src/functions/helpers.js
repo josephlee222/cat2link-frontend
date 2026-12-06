@@ -1,11 +1,13 @@
-// Only use this when there is a context
-import { useContext } from "react";
+// Sets the page heading and the browser tab title. Only use inside AppContext.
+import { useContext, useEffect } from "react";
 import { AppContext } from "../App";
 
-export default function titleHelper(title, docTitle=null) {
+export default function useTitle(title, docTitle=null) {
     const { setTitle } = useContext(AppContext);
-    document.title = (docTitle ? docTitle : title) + " | Cat2.Link";
-    setTitle(title);
+    useEffect(() => {
+        document.title = (docTitle ? docTitle : title) + " | Cat2.Link";
+        setTitle(title);
+    }, [title, docTitle, setTitle]);
 }
 // Formats a date (ISO string, Date, or anything Date can parse) as YYYY-MM-DD in local
 // time, the value an <input type="date"> expects. Returns "" for an invalid date.

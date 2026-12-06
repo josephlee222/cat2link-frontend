@@ -11,7 +11,7 @@ import * as Yup from "yup";
 import { useFormik } from 'formik';
 import { CellTowerRounded, SendRounded } from '@mui/icons-material';
 import { CategoryContext } from './AdminUsersRoutes';
-import titleHelper from '../../../functions/helpers';
+import useTitle from '../../../functions/helpers';
 
 function BroadcastNotification() {
 
@@ -19,7 +19,7 @@ function BroadcastNotification() {
     const { enqueueSnackbar } = useSnackbar();
     const navigate = useNavigate();
     const { setActivePage } = useContext(CategoryContext);
-    titleHelper("Broadcast Notification")
+    useTitle("Broadcast Notification")
 
     const formik = useFormik({
         initialValues: {

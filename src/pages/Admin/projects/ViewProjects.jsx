@@ -1,14 +1,14 @@
 import { useEffect, useState, useContext, useRef } from 'react';
 import { Button, Dialog, DialogContent, DialogContentText, DialogTitle, DialogActions, Box, Typography, Divider, AppBar, Toolbar, IconButton, Grid2, TextField, useMediaQuery, useTheme, MenuItem } from '@mui/material';
 import LoadingButton from '@mui/material/Button';
-import { DataGrid, GridActionsCellItem, GridToolbarExport } from '@mui/x-data-grid';
+import { DataGrid, GridActionsCellItem } from '@mui/x-data-grid';
 
-import { useNavigate } from 'react-router-dom';
+import {  } from 'react-router-dom';
 import http from '../../../http';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CloseIcon from '@mui/icons-material/Close';
 import { AddRounded, CloseRounded, RefreshRounded, UploadFileRounded, VisibilityRounded } from '@mui/icons-material';
-import titleHelper from '../../../functions/helpers';
+import useTitle from '../../../functions/helpers';
 import { enqueueSnackbar } from 'notistack';
 import { CategoryContext } from './ProjectRoutes';
 import { useFormik } from 'formik';
@@ -25,7 +25,6 @@ function ViewProjects() {
 
     const [projects, setProjects] = useState([])
     const [loading, setLoading] = useState(true)
-    const [categoryLoading, setCategoryLoading] = useState(true)
     const [deleteLoading, setDeleteLoading] = useState(null)
     const [deleteItemDialog, setDeleteItemDialog] = useState(false)
     const [createDialogOpen, setCreateDialogOpen] = useState(false)
@@ -34,15 +33,13 @@ function ViewProjects() {
     const [category, setCategory] = useState(null)
     const [deleteItem, setDeleteItem] = useState(null)
     const [newItemFiles, setNewItemFiles] = useState([])
-    const [filepondToken, setFilepondToken] = useState(null)
     const [detailsDialogOpen, setDetailsDialogOpen] = useState(false)
     const [detailsId, setDetailsId] = useState(null)
     const { setActivePage } = useContext(CategoryContext)
     const filepondRef = useRef(null)
-    const navigate = useNavigate()
     const theme = useTheme()
     const token = localStorage.getItem("token")
-    titleHelper("Manage Projects")
+    useTitle("Manage Projects")
 
     registerPlugin(FilePondPluginImagePreview);
     registerPlugin(FilePondPluginFileValidateType);
@@ -54,6 +51,7 @@ function ViewProjects() {
         {
             field: 'actions', headerName: "Actions", type: 'actions', width: 80, getActions: (params) => [
                 <GridActionsCellItem
+                    key="View Project"
                     icon={<VisibilityRounded />}
                     label="View Project"
                     onClick={() => {
@@ -61,6 +59,7 @@ function ViewProjects() {
                     }}
                 />,
                 <GridActionsCellItem
+                    key="Delete Project"
                     icon={<DeleteIcon />}
                     label="Delete Project"
                     onClick={() => {
@@ -104,13 +103,13 @@ function ViewProjects() {
                     setNewItemFiles([])
                     handleNewClose()
                     handleGetItems()
-                }).catch((err) => {
+                }).catch(() => {
                     enqueueSnackbar("Failed to upload images", { variant: "error" })
                     setCreateLoading(false)
                 })
 
 
-            } catch (err) {
+            } catch {
                 enqueueSnackbar("Failed to create project", { variant: "error" })
                 setCreateLoading(false)
             }
@@ -156,7 +155,7 @@ function ViewProjects() {
             setDeleteLoading(false)
             handleDeleteItemClose()
             handleGetItems()
-        } catch (err) {
+        } catch {
             enqueueSnackbar("Failed to delete project", { variant: "error" })
             setDeleteLoading(false)
         }
@@ -202,8 +201,8 @@ function ViewProjects() {
             handleNewOpen()
         }
 
-        setFilepondToken(localStorage.getItem("token"))
-    }, [])
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- handleNewOpen is recreated every render; run only when the listed values change
+    }, [setActivePage])
 
     return (
         <>

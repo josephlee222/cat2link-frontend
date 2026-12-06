@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Container, Typography, Box, Card, Skeleton, CardContent, CardMedia, Chip, Stack, Grid2, useTheme, CardActions, Collapse, Alert } from '@mui/material'
 import { CategoryRounded, InfoRounded, WebRounded, ConstructionRounded, CloseRounded } from '@mui/icons-material';
-import titleHelper from '../functions/helpers';
+import useTitle from '../functions/helpers';
 import { useSnackbar } from "notistack";
 import http from '../http';
 import ItemDialog from '../components/ItemDialog';
@@ -11,9 +11,8 @@ import ItemDialog from '../components/ItemDialog';
 function Home() {
     // Routes for admin pages. To add authenication so that only admins can access these pages, add a check for the user's role in the UserContext
     //const { setIsAdminPage } = useContext(UserContext);
-    titleHelper("Home")
+    useTitle("Home")
     const apiUrl = import.meta.env.VITE_API_URL;
-    const [banners, setBanners] = useState({})
     const [loading, setLoading] = useState(false)
     const [detailsDialogOpen, setDetailsDialogOpen] = useState(false)
     const [detailsId, setDetailsId] = useState(null)
@@ -21,7 +20,6 @@ function Home() {
     const [projects, setProjects] = useState([])
     const theme = useTheme()
     const [alert, setAlert] = useState(true)
-    const bucket_url = import.meta.env.VITE_BUCKET_URL
 
 
     const handleGetProjects = async () => {
@@ -50,6 +48,7 @@ function Home() {
 
     useEffect(() => {
         handleGetProjects()
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- handleGetProjects is recreated every render; run only when the listed values change
     }, [])
 
 

@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Typography, Stack, IconButton, Button, Divider, Box, CircularProgress, Dialog, AppBar, Toolbar, useMediaQuery, useTheme, DialogContent, Chip, Grid2, TextField, MenuItem, Alert, Card, CardContent, CardMedia, DialogContentText, DialogActions, DialogTitle, ImageList, ImageListItem, ImageListItemBar, ToggleButtonGroup, ToggleButton, ButtonBase } from '@mui/material';
-import { useNavigate, Link } from 'react-router-dom';
-import { WarningRounded, CloseRounded, FileDownloadOffRounded, PersonRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded, VisibilityRounded, OpenInNewRounded } from '@mui/icons-material';
-import UserInfoPopover from './UserInfoPopover';
+import { Link } from 'react-router-dom';
+import { WarningRounded, CloseRounded, FileDownloadOffRounded, EditRounded, RefreshRounded, SaveRounded, EditOffRounded, InsertDriveFileRounded, DownloadRounded, DeleteRounded, CategoryRounded, StarBorderRounded, StarRounded, VisibilityRounded, OpenInNewRounded } from '@mui/icons-material';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
 import LoadingButton from '@mui/material/Button';
@@ -20,11 +19,6 @@ export default function ItemDialog(props) {
     const [attachmentLoading, setAttachmentLoading] = useState(true)
     const [attachmentError, setAttachmentError] = useState(false)
     const [error, setError] = useState(false)
-    const [UserInfoPopoverOpen, setUserInfoPopoverOpen] = useState(false)
-    const [UserInfoPopoverAnchorEl, setUserInfoPopoverAnchorEl] = useState(null)
-    const [UserInfoPopoverUserId, setUserInfoPopoverUserId] = useState(null)
-    const [TaskPopoverOpen, setTaskPopoverOpen] = useState(false)
-    const [TaskPopoverAnchorEl, setTaskPopoverAnchorEl] = useState(null)
     const [editLoading, setEditLoading] = useState(false)
     const [editMode, setEditMode] = useState(false)
     const [deleteAttachment, setDeleteAttachment] = useState(null)
@@ -88,7 +82,7 @@ export default function ItemDialog(props) {
                     if (props.onUpdate) {
                         props.onUpdate()
                     }
-                } catch (err) {
+                } catch {
                     enqueueSnackbar("Failed to update project", { variant: "error" })
                     setEditLoading(false)
                 }
@@ -158,7 +152,7 @@ export default function ItemDialog(props) {
             await http.post("/admin/projects/" + props.itemId + "/thumbnail/" + attachmentId)
             enqueueSnackbar("Thumbnail updated", { variant: "success" })
             handleGetAttachments(props.itemId, true)
-        } catch (err) {
+        } catch {
             enqueueSnackbar("Failed to update thumbnail", { variant: "error" })
         }
     }
@@ -167,12 +161,6 @@ export default function ItemDialog(props) {
         if (newPreview !== null) {
             setPreview(newPreview)
         }
-    }
-
-    const handleShowUserInformation = (e, userId) => {
-        setUserInfoPopoverUserId(userId)
-        setUserInfoPopoverAnchorEl(e.currentTarget)
-        setUserInfoPopoverOpen(true)
     }
 
     const handleGetCategories = async () => {
@@ -189,11 +177,6 @@ export default function ItemDialog(props) {
         )
     }
 
-    const handleOptionsClick = (e) => {
-        setTaskPopoverAnchorEl(e.currentTarget)
-        setTaskPopoverOpen(true)
-    }
-
     const handleDeleteAttachment = async () => {
         setDeleteAttachmentLoading(true)
 
@@ -204,7 +187,7 @@ export default function ItemDialog(props) {
             handleGetAttachments(props.itemId, true)
             handleDeleteAttachmentClose()
             enqueueSnackbar("Attachment deleted", { variant: "success" })
-        } catch (err) {
+        } catch {
             setDeleteAttachmentLoading(false)
             enqueueSnackbar("Failed to delete attachment", { variant: "error" })
         }
@@ -225,7 +208,9 @@ export default function ItemDialog(props) {
             setFilepondToken("Bearer " + localStorage.getItem("token"))
             setFilepondUrl(import.meta.env.VITE_API_URL + "/admin/projects/" + props.itemId + "/media")
         }
-    }, [props.open])
+        // Reload whenever the dialog opens or switches to another project.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [props.open, props.itemId])
 
     useEffect(() => {
         if (editMode) {
@@ -465,8 +450,8 @@ export default function ItemDialog(props) {
                                         {props.guestMode && (
                                             <ImageList cols={getCols()} gap={8} variant="masonry">
                                                 {(attachments && !attachmentLoading) && attachments.map(attachment => (
-                                                    <ButtonBase href={api_url + "/projects/media/" + attachment.url} target="_blank">
-                                                        <ImageListItem key={attachment.id}>
+                                                    <ButtonBase key={attachment.id} href={api_url + "/projects/media/" + attachment.url} target="_blank">
+                                                        <ImageListItem>
                                                             <img
                                                                 src={api_url + "/projects/media/" + attachment.url}
                                                                 alt={attachment.alt_text}
@@ -486,7 +471,7 @@ export default function ItemDialog(props) {
                                         {!props.guestMode && (
                                             <Grid2 container spacing={1} mb={"1rem"}>
                                                 {(attachments && !attachmentLoading) && attachments.map(attachment => (
-                                                    <Grid2 size={{ xs: 12, md: 6 }}>
+                                                    <Grid2 key={attachment.id} size={{ xs: 12, md: 6 }}>
                                                         <Card variant='outlined'>
                                                             <CardMedia
                                                                 component="img"
@@ -536,7 +521,7 @@ export default function ItemDialog(props) {
                                                     onupdatefiles={(fileItems) => {
                                                         setNewItemFiles(fileItems.map((fileItem) => fileItem.file));
                                                     }}
-                                                    onprocessfiles={(error, file) => {
+                                                    onprocessfiles={(error) => {
                                                         if (error) {
                                                             enqueueSnackbar("Failed to upload attachments", { variant: "error" })
                                                         } else {
@@ -646,7 +631,6 @@ export default function ItemDialog(props) {
                     </LoadingButton>
                 </DialogActions>
             </Dialog>
-            <UserInfoPopover open={UserInfoPopoverOpen} anchor={UserInfoPopoverAnchorEl} onClose={() => setUserInfoPopoverOpen(false)} userId={UserInfoPopoverUserId} />
         </>
 
     )

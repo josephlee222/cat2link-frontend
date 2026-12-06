@@ -71,20 +71,20 @@ export default function NavbarNotifications() {
                 setCurrentNotification(null)
             }, 5250)
         }
-    }, [currentNotification])
+    }, [currentNotification, setCurrentNotification])
 
     function handleNotificationDismiss(id) {
-        http.get("User/Notification/Read?notificationId=" + id).then((res) => {
+        http.get("User/Notification/Read?notificationId=" + id).then(() => {
             enqueueSnackbar("Notification dismissed", { variant: "success" })
-        }).catch((err) => {
+        }).catch(() => {
             enqueueSnackbar("Failed to dismiss notification", { variant: "error" })
         })
     }
 
     function handleAllNotificationDismiss() {
-        http.get("User/Notification/ReadAll").then((res) => {
+        http.get("User/Notification/ReadAll").then(() => {
             enqueueSnackbar("All Notifications dismissed", { variant: "success" })
-        }).catch((err) => {
+        }).catch(() => {
             enqueueSnackbar("Failed to dismiss notifications", { variant: "error" })
         })
     }
@@ -129,7 +129,7 @@ export default function NavbarNotifications() {
                             </Card>
                         }
                         {notifications.map((notification) => (
-                            <Card sx={{ backgroundColor: "#ffffff" }}>
+                            <Card key={notification.id} sx={{ backgroundColor: "#ffffff" }}>
                                 <CardContent>
                                     <Typography variant="body1" fontWeight={700}>{notification.title}</Typography>
                                     <Typography variant="body2" mb={".5rem"}>{notification.subtitle}</Typography>

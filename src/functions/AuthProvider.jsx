@@ -12,20 +12,15 @@ export function AuthProvider({ children }) {
         const token = localStorage.getItem('token');
         if (!token) return;
 
-        async function fetchUser() {
-            http.get("/auth/refresh").then((res) => {
-                if (res.status === 200) {
-                    var result = res.data
-                    setUser(result.user)
-                    setLoading(false)
-                }
-            }).catch((err) => {
-                setLoading(false)
+        http.get("/auth/refresh").then((res) => {
+            if (res.status === 200) {
+                setUser(res.data.user)
             }
-            )
-        }
-
-        fetchUser();
+        }).catch(() => {
+            // Token is invalid or expired; the user stays logged out.
+        }).finally(() => {
+            setLoading(false)
+        })
     }, []);
 
     // if (loading) {

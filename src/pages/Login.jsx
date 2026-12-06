@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Container, Button, Card, Grid2, CardContent, Box, TextField, Dialog, DialogActions, DialogContent, DialogTitle, DialogContentText, useTheme, Stack, Stepper, Step, StepLabel } from "@mui/material";
 import LoadingButton from "@mui/material/Button";
@@ -7,10 +7,10 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useSnackbar } from "notistack";
 import http from "../http";
-import { AppContext } from "../App";
+import {  } from "../App";
 import PageHeader from "../components/PageHeader";
-import titleHelper from "../functions/helpers";
-import { coerceToBase64Url } from "../functions/fidoHelpers";
+import useTitle from "../functions/helpers";
+import {  } from "../functions/fidoHelpers";
 import { ArrowForwardRounded, CloseRounded, LoginRounded, PasswordRounded, LockResetRounded, RefreshRounded } from "@mui/icons-material";
 import { useAuth } from "../functions/AuthProvider";
 
@@ -19,7 +19,6 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const [resetLoading, setResetLoading] = useState(false);
     const [resetStep, setResetStep] = useState(0);
-    const [resetUsername, setResetUsername] = useState("");
     const [resendLoading, setResendLoading] = useState(false);
     const [setPasswordLoading, setSetPasswordLoading] = useState(false);
     const [resetPasswordDialog, setResetPasswordDialog] = useState(false);
@@ -27,13 +26,11 @@ export default function Login() {
     const [resendDialog, setResendDialog] = useState(false);
     const [verifyDialog, setVerifyDialog] = useState(false);
     const [verifyLoading, setVerifyLoading] = useState(false);
-    const [loginType, setLoginType] = useState("email");
     const { enqueueSnackbar } = useSnackbar();
-    const { setConnection, setNotifications, setUserRoles, setToken } = useContext(AppContext);
     const { setUser } = useAuth();
     const navigate = useNavigate();
     const theme = useTheme();
-    titleHelper("Login");
+    useTitle("Login");
 
     const handleResetPasswordDialog = () => {
         setResetPasswordDialog(true);
@@ -50,10 +47,6 @@ export default function Login() {
 
     const handleResendDialogClose = () => {
         setResendDialog(false);
-    }
-
-    const handleSetPasswordDialogOpen = () => {
-        setSetPasswordDialog(true);
     }
 
     const handleSetPasswordDialogClose = () => {
@@ -99,7 +92,7 @@ export default function Login() {
         validationSchema: Yup.object({
             username: Yup.string().required("Username is required"),
         }),
-        onSubmit: (data) => {
+        onSubmit: () => {
             setResetLoading(true);
         }
     })
@@ -114,7 +107,7 @@ export default function Login() {
             code: Yup.string().required("Code is required"),
             password: Yup.string().required("New password is required"),
         }),
-        onSubmit: (data) => {
+        onSubmit: () => {
             setResetLoading(true);
         }
     })
@@ -154,7 +147,7 @@ export default function Login() {
         validationSchema: Yup.object({
             password: Yup.string().required("New password is required"),
         }),
-        onSubmit: (data) => {
+        onSubmit: () => {
             setSetPasswordLoading(true);
         }
     })
@@ -166,77 +159,13 @@ export default function Login() {
         validationSchema: Yup.object({
             code: Yup.string().required("Code is required"),
         }),
-        onSubmit: (data) => {
+        onSubmit: () => {
             setVerifyLoading(true);
         }
     })
 
     const handleVerifySubmit = () => {
         verifyFormik.handleSubmit();
-    }
-
-    const handlePasskeySetup = async () => {
-        setLoading(true);
-        var credentials = await http.get("/User/Login/Passkey");
-        credentials = credentials.data;
-        var rawCredentials = credentials;
-
-
-        // show options error to user
-        if (credentials.status !== "ok") {
-            enqueueSnackbar("Failed to get passkey options. " + credentials.errorMessage, { variant: "error" });
-            return;
-        }
-
-        const challenge = credentials.challenge.replace(/-/g, "+").replace(/_/g, "/");
-        credentials.challenge = Uint8Array.from(atob(challenge), c => c.charCodeAt(0));
-
-        credentials.allowCredentials.forEach(function (listItem) {
-            var fixedId = listItem.id.replace(/\_/g, "/").replace(/\-/g, "+");
-            listItem.id = Uint8Array.from(atob(fixedId), c => c.charCodeAt(0));
-        });
-
-        var newCredential;
-        try {
-            newCredential = await navigator.credentials.get({ publicKey: credentials })
-            await handlePasskeyLogin(newCredential, rawCredentials);
-        } catch (e) {
-            enqueueSnackbar("Could not sign in using the passkey", { variant: "error" });
-        }
-
-        setLoading(false);
-    }
-
-    async function handlePasskeyLogin(newCredential, credentialsOptions) {
-        let authData = new Uint8Array(newCredential.response.authenticatorData);
-        let clientDataJSON = new Uint8Array(newCredential.response.clientDataJSON);
-        let rawId = new Uint8Array(newCredential.rawId);
-        let sig = new Uint8Array(newCredential.response.signature);
-        let userHandle = new Uint8Array(newCredential.response.userHandle)
-        const data = {
-            id: newCredential.id,
-            rawId: coerceToBase64Url(rawId),
-            type: newCredential.type,
-            extensions: newCredential.getClientExtensionResults(),
-            response: {
-                authenticatorData: coerceToBase64Url(authData),
-                clientDataJSON: coerceToBase64Url(clientDataJSON),
-                userHandle: userHandle !== null ? coerceToBase64Url(userHandle) : null,
-                signature: coerceToBase64Url(sig)
-            }
-        };
-
-        credentialsOptions.challenge = coerceToBase64Url(credentialsOptions.challenge);
-
-        http.post("/User/Login/Passkey", { AttestationResponse: data, Options: JSON.stringify(credentialsOptions) }).then((res) => {
-            if (res.status === 200) {
-                handleLoginSuccess(res);
-            } else {
-                enqueueSnackbar("Login failed! " + res.errorMessage, { variant: "error" });
-            }
-        }).catch((err) => {
-            enqueueSnackbar("Login failed! " + err.response.data.error, { variant: "error" });
-        })
     }
 
     function handleLoginSuccess(res) {

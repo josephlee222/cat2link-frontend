@@ -1,16 +1,16 @@
 import { useContext, useEffect } from "react";
 import { Alert, Card, CardContent } from "@mui/material";
 import { ProfileContext } from "./ProfileRoutes";
-import titleHelper from "../../functions/helpers";
+import useTitle from "../../functions/helpers";
 
 export default function ViewSecurity() {
     const { setActivePage } = useContext(ProfileContext);
 
     useEffect(() => {
         setActivePage(4);
-    }, []);
+    }, [setActivePage]);
 
-    titleHelper("Profile Security");
+    useTitle("Profile Security");
 
     return (
         <Card sx={{ mt: "1rem" }}>

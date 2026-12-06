@@ -1,30 +1,27 @@
 import { useContext, useEffect, useState } from "react";
 import { Box, Card, CardContent, Grid2, Typography, TextField } from "@mui/material";
-import { AppContext } from "../../App";
+import {  } from "../../App";
 import { ProfileContext } from "./ProfileRoutes";
 import CardTitle from "../../components/CardTitle";
 import { EditRounded, LockResetRounded } from "@mui/icons-material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import LoadingButton from "@mui/material/Button";
-import { useSnackbar } from "notistack";
-import http from "../../http";
-import { useNavigate } from "react-router-dom";
-import titleHelper, { toDateInputValue } from "../../functions/helpers";
+import {  } from "notistack";
+import {  } from "react-router-dom";
+import useTitle, { toDateInputValue } from "../../functions/helpers";
 import { useAuth } from "../../functions/AuthProvider";
 
 export default function EditProfile() {
-    const { user, setUser } = useAuth();
-    const { activePage, setActivePage } = useContext(ProfileContext);
+    const { user } = useAuth();
+    const { setActivePage } = useContext(ProfileContext);
     const [editProfileloading, setEditProfileLoading] = useState(false);
-    const navigate = useNavigate();
-    const { enqueueSnackbar } = useSnackbar();
 
     useEffect(() => {
         setActivePage(0);
-    }, [])
+    }, [setActivePage])
 
-    titleHelper("Edit Profile");
+    useTitle("Edit Profile");
 
     useEffect(() => {
         if (user) {
@@ -32,6 +29,7 @@ export default function EditProfile() {
             editUserFormik.setFieldValue("phoneNumber", user.phone_number ? user.phone_number : "");
             editUserFormik.setFieldValue("birthdate", user.birthdate ? toDateInputValue(user.birthdate) : "");
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- editUserFormik is recreated every render; run only when the listed values change
     }, [user])
 
     const editUserFormik = useFormik({
@@ -65,7 +63,7 @@ export default function EditProfile() {
             newPassword: Yup.string().required("New password is required"),
             confirmPassword: Yup.string().required("Confirm Password is required").oneOf([Yup.ref('newPassword'), null], 'Passwords must match')
         }),
-        onSubmit: (data) => {
+        onSubmit: () => {
             setEditProfileLoading(true);
         }
     })

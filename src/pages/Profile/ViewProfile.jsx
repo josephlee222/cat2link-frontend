@@ -1,42 +1,24 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
 import { Card, CardContent, Grid2 } from "@mui/material";
 
 import { ProfileContext } from "./ProfileRoutes";
 import CardTitle from "../../components/CardTitle";
 import { PersonRounded } from "@mui/icons-material";
 import InfoBox from "../../components/InfoBox";
-import http from "../../http";
-import { useSnackbar } from "notistack";
-import titleHelper from "../../functions/helpers";
+import {  } from "notistack";
+import useTitle from "../../functions/helpers";
 import { useAuth } from "../../functions/AuthProvider";
 
 
 export default function ViewProfile() {
-    const { user, setUser } = useAuth();
+    const { user } = useAuth();
     const { setActivePage } = useContext(ProfileContext);
-    const [loading, setLoading] = useState(false);
-    const { enqueueSnackbar } = useSnackbar();
-
-    const handleNewsletterSubscription = () => {
-        setLoading(true);
-        http.put("/User", { newsletter: !user.newsletter })
-        .then((res) => {
-            setUser(res.data);
-            enqueueSnackbar("Newsletter subscription status updated.", { variant: "success" })
-        })
-        .catch((err) => {
-            enqueueSnackbar("An error occurred while updating your newsletter subscription status.", { variant: "error" })
-        })
-        .finally(() => {
-            setLoading(false);
-        })
-    }
 
     useEffect(() => {
         setActivePage(1);
-    }, [])
+    }, [setActivePage])
 
-    titleHelper("View Profile");
+    useTitle("View Profile");
 
     return (
 

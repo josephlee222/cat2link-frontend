@@ -53,7 +53,7 @@ export default function NavbarProfile() {
         setUser(null)
         localStorage.removeItem("token");
 
-        http.get("/auth/logout").catch((err) => {
+        http.get("/auth/logout").catch(() => {
             enqueueSnackbar("An error occurred while logging out.", { variant: "warning" });
         });
         

@@ -41,7 +41,6 @@ export default defineConfig({
         globIgnores: [
           '**/AdminRoutes-*.js',
           '**/ProfileRoutes-*.js',
-          '**/Test-*.js',
           '**/FilePondUploader-*.js',
           '**/filepond-*.{js,css}',
         ],
